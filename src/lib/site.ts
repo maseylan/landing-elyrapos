@@ -2,8 +2,8 @@
 
 export const SITE = {
   name: "Elyra POS",
-  appUrl: "https://elyrapos.my.id",
-  registerUrl: "https://elyrapos.my.id/register",
+  appUrl: "https://app.elyrapos.my.id",
+  registerUrl: "https://app.elyrapos.my.id/register",
   // TODO: ganti dengan nomor WhatsApp asli (format internasional tanpa +)
   whatsapp: "6285163675175",
   whatsappText: "Halo! Saya ingin mengetahui Elyra POS lebih lanjut.",
@@ -163,7 +163,7 @@ export const FAQ_ITEMS = [
   {
     question: "Bagaimana cara mulai memakai aplikasi kasir Elyra?",
     answer:
-      "Daftar dulu di elyrapos.my.id dan verifikasi email Anda. Ruang usaha langsung disiapkan otomatis. Setelah masuk, tinggal atur produk, buat outlet, lalu mulai bertransaksi.",
+      "Daftar dulu di app.elyrapos.my.id dan verifikasi email Anda. Ruang usaha langsung disiapkan otomatis. Setelah masuk, tinggal atur produk, buat outlet, lalu mulai bertransaksi.",
   },
   {
     question: "Berapa biaya berlangganan Elyra POS?",
@@ -173,7 +173,7 @@ export const FAQ_ITEMS = [
   {
     question: "Bagaimana cara mendaftar Elyra POS?",
     answer:
-      "Buka elyrapos.my.id/register, isi data usaha Anda, lalu verifikasi email. Butuh panduan? Tim kami siap membantu lewat WhatsApp.",
+      "Buka app.elyrapos.my.id/register, isi data usaha Anda, lalu verifikasi email. Butuh panduan? Tim kami siap membantu lewat WhatsApp.",
   },
 ];
 
@@ -331,7 +331,7 @@ export const FAQ_TABS = [
           {
             q: "Bagaimana cara mulai menggunakan Elyra POS?",
             a: [
-              "Daftar di elyrapos.my.id/register, verifikasi email, dan ruang usaha Anda siap otomatis. Setelah masuk, Anda tinggal mengatur produk dan outlet untuk mulai bertransaksi.",
+              "Daftar di app.elyrapos.my.id/register, verifikasi email, dan ruang usaha Anda siap otomatis. Setelah masuk, Anda tinggal mengatur produk dan outlet untuk mulai bertransaksi.",
             ],
           },
           {
@@ -349,7 +349,7 @@ export const FAQ_TABS = [
             q: "Elyra POS",
             a: [],
             steps: [
-              "Daftar akun pada website kami di elyrapos.my.id.",
+              "Daftar akun pada website kami di app.elyrapos.my.id.",
               "Verifikasi email Anda dan tunggu ruang usaha disiapkan secara otomatis.",
               "Masuk pada backoffice dan pilih paket Free, Pro, atau Enterprise di halaman Harga.",
               "Lakukan pembayaran sesuai pilihan langganan bulanan atau tahunan.",
