@@ -1,17 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MERCHANTS } from "@/lib/site";
 
 export default function MerchantSlider() {
   const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % MERCHANTS.length), 4000);
-    return () => clearInterval(id);
-  }, []);
 
   return (
     <section className="relative h-[420px] overflow-hidden lg:h-[500px]" aria-label="Dibuat untuk beragam jenis usaha">
@@ -41,7 +36,8 @@ export default function MerchantSlider() {
                 <li key={m.name}>
                   <Link
                     href={m.href}
-                    onClick={() => setIndex(i)}
+                    onMouseEnter={() => setIndex(i)}
+                    onFocus={() => setIndex(i)}
                     className={`relative block py-2 pr-8 transition-colors ${i === index ? "text-mint" : "text-white/60 hover:text-white"}`}
                   >
                     {m.name}

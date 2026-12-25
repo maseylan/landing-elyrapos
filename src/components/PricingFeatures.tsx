@@ -8,7 +8,7 @@ function Cell({ value, popular }: { value: string; popular: boolean }) {
   if (value === "check") {
     return (
       <div className={wrap}>
-        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="text-mint">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Termasuk" className="text-brand">
           <path d="m1 6 5 5L16 1" />
         </svg>
       </div>
@@ -17,7 +17,7 @@ function Cell({ value, popular }: { value: string; popular: boolean }) {
   if (value === "x") {
     return (
       <div className={wrap}>
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="text-muted/40">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" role="img" aria-label="Tidak termasuk" className="text-muted">
           <path d="M6 6l12 12M18 6 6 18" />
         </svg>
       </div>
@@ -45,7 +45,7 @@ export default function PricingFeatures() {
               <div key={plan.name} className={`px-4 py-6 text-center ${plan.popular ? "bg-mint-soft/60" : ""}`}>
                 <p className="font-bold text-ink">{plan.name}</p>
                 <p className="mt-1 text-xl font-extrabold text-ink">{plan.price}</p>
-                <p className="text-xs text-muted">{PRICING_PER}</p>
+                {/\d/.test(plan.price) && <p className="text-xs text-muted">{PRICING_PER}</p>}
                 <a
                   href={plan.cta.href}
                   target={plan.cta.href.startsWith("http") ? "_blank" : undefined}
@@ -61,7 +61,7 @@ export default function PricingFeatures() {
 
             {PRICING_FEATURES.map((group) => (
               <div key={group.title} className="col-span-3 grid grid-cols-[1.5fr_1fr_1fr]">
-                <div className="col-span-3 border-t border-b border-line bg-mint-soft px-5 py-3.5 font-extrabold text-sm uppercase tracking-wider text-brand">
+                <div className="col-span-3 border-t border-b border-line bg-mint-soft px-5 py-3.5 text-sm font-semibold text-brand">
                   {group.title}
                 </div>
                 {group.rows.map((row) => (
@@ -92,7 +92,6 @@ export default function PricingFeatures() {
                     <span className="text-sm font-bold text-brand">{plan.price}</span>
                   </span>
                   <span className="flex items-center gap-3">
-                    {plan.popular && <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">Popular</span>}
                     <svg className={`h-4 w-4 text-muted transition-transform ${isOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
                       <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -102,7 +101,7 @@ export default function PricingFeatures() {
                   <div className="border-t border-line">
                     {PRICING_FEATURES.map((group) => (
                       <div key={group.title}>
-                        <div className="bg-mint-soft px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-brand border-b border-line">
+                        <div className="bg-mint-soft px-5 py-2.5 text-xs font-semibold text-brand border-b border-line">
                           {group.title}
                         </div>
                         <ul className="divide-y divide-line/60">

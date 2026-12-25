@@ -30,46 +30,13 @@ function FeatureBlock({ f, i }: { f: BusinessPageData["features"][number]; i: nu
         {f.link && (
           <Link
             href={f.link.href}
-            className="mt-6 inline-flex items-center gap-2 font-bold text-brand hover:text-brand-dark"
+            className="mt-6 inline-flex font-bold text-brand hover:text-brand-dark"
           >
             {f.link.label}
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-              <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
           </Link>
         )}
       </div>
     </div>
-  );
-}
-
-function ArticleCards({ page }: { page: BusinessPageData }) {
-  return (
-    <>
-      <MainTitle text="Artikel Tentang Elyra" />
-      <div className="mx-auto mt-10 grid max-w-7xl gap-8 px-4 md:grid-cols-3 lg:px-6">
-        {page.articles!.map((a) => (
-          <a key={a.title} href={a.href} className="group">
-            <div className="overflow-hidden rounded-2xl shadow-lg">
-              <Image
-                src={a.image}
-                alt={a.title}
-                width={1280}
-                height={800}
-                className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-            <p className="mt-4 font-bold leading-snug text-ink group-hover:text-brand">{a.title}</p>
-            <p className="mt-2 text-sm font-bold text-brand">
-              Pelajari
-              <svg className="ml-1 inline h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </p>
-          </a>
-        ))}
-      </div>
-    </>
   );
 }
 
@@ -82,8 +49,7 @@ export default function BusinessPage({ page }: { page: BusinessPageData }) {
           <Image src={page.heroImage} alt={page.eyebrow} fill priority className="object-cover" />
           <div className="absolute inset-0 bg-black/60" />
           <div className="relative mx-auto w-full max-w-7xl px-4 py-24 lg:px-6">
-            <p className="text-sm font-bold uppercase tracking-wide text-mint">{page.eyebrow}</p>
-            <h1 className="mt-3 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
               {page.heroTitle}
             </h1>
             <p className="mt-4 max-w-xl leading-relaxed text-white/80">{page.heroDesc}</p>
@@ -97,16 +63,18 @@ export default function BusinessPage({ page }: { page: BusinessPageData }) {
           </div>
         </section>
 
-        <section className="py-16 lg:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-2 lg:gap-16 lg:px-6">
-            <div className="overflow-hidden rounded-2xl shadow-lg">
-              <Image src={page.statImage} alt={page.mainTitle} width={1280} height={800} className="h-full w-full object-cover" />
+        {page.statText && (
+          <section className="py-16 lg:py-24">
+            <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-2 lg:gap-16 lg:px-6">
+              <div className="overflow-hidden rounded-2xl shadow-lg">
+                <Image src={page.statImage} alt="" width={1280} height={800} className="h-full w-full object-cover" />
+              </div>
+              <p className="text-3xl font-extrabold leading-snug text-ink lg:text-4xl">{page.statText}</p>
             </div>
-            <p className="text-3xl font-extrabold leading-snug text-ink lg:text-4xl">{page.statText}</p>
-          </div>
-        </section>
+          </section>
+        )}
 
-        <section className="pb-16 lg:pb-24">
+        <section className={page.statText ? "pb-16 lg:pb-24" : "py-16 lg:py-24"}>
           <MainTitle text={page.mainTitle} />
           <div className="mx-auto mt-12 max-w-7xl space-y-20 px-4 lg:px-6">
             {page.features.map((f, i) => (
@@ -114,12 +82,6 @@ export default function BusinessPage({ page }: { page: BusinessPageData }) {
             ))}
           </div>
         </section>
-
-        {page.articles && (
-          <section className="py-16 lg:py-24">
-            <ArticleCards page={page} />
-          </section>
-        )}
 
         <SEOArticle article={page.article} />
       </main>

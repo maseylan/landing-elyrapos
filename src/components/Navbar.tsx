@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { NAV_LINKS, NAV_MENUS, SITE } from "@/lib/site";
@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -17,10 +18,29 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      headerRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();
+      setOpen(null);
+    };
+    const onDown = (e: MouseEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [open]);
+
   const solid = scrolled || mobile;
 
   return (
     <header
+      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         solid ? "border-b border-line bg-white/95 backdrop-blur" : "border-b border-transparent bg-transparent"
       }`}
@@ -41,6 +61,8 @@ export default function Navbar() {
           {NAV_MENUS.map((menu) => (
             <div key={menu.label} className="relative" onMouseEnter={() => setOpen(menu.label)}>
               <button
+                aria-expanded={open === menu.label}
+                onClick={() => setOpen(open === menu.label ? null : menu.label)}
                 className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                   solid ? "text-ink hover:text-brand" : "text-white hover:text-mint"
                 }`}
@@ -54,11 +76,11 @@ export default function Navbar() {
                 <div className="absolute left-0 top-full w-72 rounded-xl border border-line bg-white p-4 shadow-lg">
                   {menu.children.map((group) => (
                     <div key={group.group || "all"}>
-                      {group.group && <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">{group.group}</p>}
+                      {group.group && <p className="mb-2 text-xs font-semibold text-muted">{group.group}</p>}
                       <ul className="space-y-1">
                         {group.items.map((item) => {
                           const label = typeof item === "string" ? item : item.label;
-                          const href = typeof item === "string" ? "#layanan" : item.href;
+                          const href = typeof item === "string" ? "/#layanan" : item.href;
                           return (
                             <li key={label}>
                               <Link
@@ -111,7 +133,8 @@ export default function Navbar() {
 
         <button
           className={`lg:hidden ${solid ? "text-ink" : "text-white"}`}
-          aria-label="Buka menu"
+          aria-label={mobile ? "Tutup menu" : "Buka menu"}
+          aria-expanded={mobile}
           onClick={() => setMobile((v) => !v)}
         >
           <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
@@ -125,7 +148,7 @@ export default function Navbar() {
           <nav className="mx-auto max-w-7xl space-y-1 px-4 py-4">
             {NAV_MENUS.map((menu) => (
               <div key={menu.label}>
-                <button className="w-full py-2 text-left text-sm font-bold text-ink" onClick={() => setOpen(open === menu.label ? null : menu.label)}>
+                <button className="w-full py-2 text-left text-sm font-bold text-ink" aria-expanded={open === menu.label} onClick={() => setOpen(open === menu.label ? null : menu.label)}>
                   {menu.label}
                 </button>
                 {open === menu.label &&
@@ -134,7 +157,7 @@ export default function Navbar() {
                     .flat()
                     .map((item) => {
                     const label = typeof item === "string" ? item : item.label;
-                    const href = typeof item === "string" ? "#layanan" : item.href;
+                    const href = typeof item === "string" ? "/#layanan" : item.href;
                     return (
                       <Link
                         key={label}

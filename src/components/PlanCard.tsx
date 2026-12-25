@@ -13,17 +13,14 @@ export default function PlanCard({ plan }: { plan: Plan }) {
           : "border border-line bg-white text-ink shadow-sm hover:shadow-md"
       }`}
     >
-      {isPopular && (
-        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-white/15 px-3.5 py-0.5 text-xs font-medium text-white border border-white/25 backdrop-blur-sm">
-          Popular
-        </span>
-      )}
       <div>
         <p className={`font-bold ${isPopular ? "text-white" : "text-ink"}`}>{plan.name}</p>
         <p className={`mt-2 text-3xl sm:text-4xl font-extrabold ${isPopular ? "text-white" : "text-ink"}`}>
           {plan.price}
         </p>
-        <p className={`mt-1 text-xs ${isPopular ? "text-white/80" : "text-muted"}`}>{PRICING_PER}</p>
+        {/\d/.test(plan.price) && (
+          <p className={`mt-1 text-xs ${isPopular ? "text-white/80" : "text-muted"}`}>{PRICING_PER}</p>
+        )}
         <p className={`mt-4 min-h-12 text-sm ${isPopular ? "text-white/90" : "text-muted"}`}>
           {plan.desc}
         </p>

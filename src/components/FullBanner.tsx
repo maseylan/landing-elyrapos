@@ -15,15 +15,6 @@ export default function FullBanner() {
               {b1.title}
             </h2>
             <p className="mt-4 leading-relaxed text-muted">{b1.body}</p>
-            <a
-              href={b1.link.href}
-              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
-            >
-              {b1.link.label}
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
           </div>
         </div>
       </div>
@@ -37,16 +28,15 @@ export default function FullBanner() {
                 {b2.title}
               </h2>
               <p className="mt-4 leading-relaxed text-white/80">{b2.body}</p>
-              <a
-                href={b2.link.href}
-                target={b2.link.href.startsWith("http") ? "_blank" : undefined}
-                className="mt-7 inline-flex items-center gap-2 rounded-lg bg-mint px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white"
-              >
-                {b2.link.label}
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                  <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
+              {b2.link && (
+                <a
+                  href={b2.link.href}
+                  target={b2.link.href.startsWith("http") ? "_blank" : undefined}
+                  className="mt-7 inline-flex rounded-lg bg-mint px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white"
+                >
+                  {b2.link.label}
+                </a>
+              )}
             </div>
           </div>
         </div>

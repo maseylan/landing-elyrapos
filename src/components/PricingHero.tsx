@@ -20,7 +20,7 @@ export default function PricingHero() {
               Harga Elyra POS
             </h1>
             <p className="mt-4 text-lg text-white/85">
-              Pilih paket yang sesuai tahap bisnis Anda — dari yang esensial sampai enterprise. Tanpa biaya tersembunyi.
+              Pilih paket yang sesuai tahap bisnis Anda, dari yang esensial sampai enterprise.
             </p>
           </div>
         </div>

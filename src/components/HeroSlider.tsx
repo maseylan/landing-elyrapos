@@ -1,17 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { HERO_SLIDES, SITE } from "@/lib/site";
 
 export default function HeroSlider() {
   const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    // ponytail: auto-play via setInterval, no slider lib
-    const id = setInterval(() => setIndex((i) => (i + 1) % HERO_SLIDES.length), 5000);
-    return () => clearInterval(id);
-  }, []);
 
   return (
     <section className="relative min-h-svh overflow-hidden" aria-label="Beranda">
@@ -61,6 +55,7 @@ export default function HeroSlider() {
           <button
             key={i}
             aria-label={`Slide ${i + 1}`}
+            aria-current={i === index}
             onClick={() => setIndex(i)}
             className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-mint" : "w-2.5 bg-white/50 hover:bg-white"}`}
           />
