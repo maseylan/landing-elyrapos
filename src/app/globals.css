@@ -40,7 +40,8 @@ section[id],
 
 /* Malam di bab terakhir berlanjut ke fajar, lalu menyambung ke bagian terang di bawahnya */
 .fajar {
-  /* Menindih satu piksel supaya tidak ada celah terang di layar dengan skala pecahan */
+  /* Menindih satu piksel terakhir gambar di atasnya, yang bisa lolos dari gradien di layar berskala pecahan */
+  position: relative;
   margin-top: -1px;
   background: linear-gradient(180deg, #0a1b1e, #232a4a 24%, #7d4763 50%, #e8946f 72%, #ffd9ae 90%, #fff8ec);
 }
