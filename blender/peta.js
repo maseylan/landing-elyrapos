@@ -1,0 +1,7 @@
+// Peta cahaya dan tekstur ke AVIF
+const sharp = require('sharp'), fs = require('fs'); const S = process.env.KERJA + '/';
+function npy(p) { const b = fs.readFileSync(p), h = b.readUInt16LE(8), m = b.subarray(10, 10 + h).toString().match(/\((\d+), (\d+), (\d+)\)/); return { d: b.subarray(10 + h), w: +m[2], h: +m[1] }; }
+(async () => { fs.mkdirSync(S + 'keluar', { recursive: true }); const jobs = [];
+  for (const k of ['matahari', 'langit', 'lampu', 'meja']) { const { d, w, h } = npy(S + `enk_${k}.npy`); let i = sharp(d, { raw: { width: w, height: h, channels: 3 } }); if (k !== 'matahari' && w > 1024 && process.argv[2] !== 'penuh') i = i.resize(1024, 1024, { kernel: 'cubic' }); jobs.push(i.avif({ quality: 68, chromaSubsampling: '4:4:4', effort: 3 }).toFile(S + `keluar/cahaya-${k}.avif`)); }
+  for (const [n, w, q] of [['lantai', 1024, 58], ['kayu', 512, 55], ['teraso', 768, 60], ['teks', 1536, 66], ['laporan', 1024, 62]]) jobs.push(sharp(S + `tex/${n}.png`).removeAlpha().resize({ width: w }).avif({ quality: q, chromaSubsampling: '4:4:4', effort: 3 }).toFile(S + `keluar/${n}.avif`));
+  await Promise.all(jobs); fs.copyFileSync(S + 'kafe.glb', S + 'keluar/kafe.glb'); let t = 0; for (const f of fs.readdirSync(S + 'keluar').sort()) { const s = fs.statSync(S + 'keluar/' + f).size; t += s; console.log((s / 1024).toFixed(0).padStart(6) + ' KB', f); } console.log('total', (t / 1024).toFixed(0), 'KB'); })();

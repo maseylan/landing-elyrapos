@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# hasil hitungan kafe 3D (blender/semua.sh)
+/blender/kerja/

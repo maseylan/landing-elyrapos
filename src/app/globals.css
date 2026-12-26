@@ -4,14 +4,14 @@
   --color-brand: #01747d;
   --color-brand-dark: #01555c;
   --color-mint: #23cc91;
-  --color-mint-soft: #e6f8f1;
+  --color-mint-soft: #e4f3e4;
   --color-ink: #0f1f1d;
   --color-muted: #5b6b68;
-  --color-line: #e5eceb;
+  --color-line: #ecdfc8;
 }
 
 :root {
-  --background: #ffffff;
+  --background: #fff8ec;
   --foreground: #0f1f1d;
 }
 
@@ -38,64 +38,126 @@ section[id],
   animation: fadeUp 0.3s ease-out both;
 }
 
-/* Struk tercetak dari atas, dengan tepi bawah bergerigi seperti kertas sobek */
-.struk {
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 6px repeat-x,
-    linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat;
-  animation: cetak 0.6s steps(14) both;
+/* Malam di bab terakhir berlanjut ke fajar, lalu menyambung ke bagian terang di bawahnya */
+.fajar {
+  /* Menindih satu piksel supaya tidak ada celah terang di layar dengan skala pecahan */
+  margin-top: -1px;
+  background: linear-gradient(180deg, #0a1b1e, #232a4a 24%, #7d4763 50%, #e8946f 72%, #ffd9ae 90%, #fff8ec);
 }
 
-@keyframes cetak {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
+@supports (background: linear-gradient(in oklab, red, blue)) {
+  .fajar {
+    background: linear-gradient(180deg in oklab, #0a1b1e, #232a4a 24%, #7d4763 50%, #e8946f 72%, #ffd9ae 90%, #fff8ec);
   }
 }
 
-.cap {
-  animation: cap 0.22s ease-out both;
+/* Menjelang footer, hari yang terang kembali ke senja */
+.senja {
+  background: linear-gradient(180deg, #fff8ec, #ffd9ae 14%, #e8946f 34%, #7d4763 58%, #232a4a 80%, #0a1b1e);
 }
 
-@keyframes cap {
+@supports (background: linear-gradient(in oklab, red, blue)) {
+  .senja {
+    background: linear-gradient(180deg in oklab, #fff8ec, #ffd9ae 14%, #e8946f 34%, #7d4763 58%, #232a4a 80%, #0a1b1e);
+  }
+}
+
+/* Kabut di belakang menu memakai warna halaman dan habis perlahan, jadi tidak ada tepi bilah */
+.nav-kabut {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 8.5rem;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    currentColor,
+    color-mix(in srgb, currentColor 80%, transparent) 34%,
+    color-mix(in srgb, currentColor 38%, transparent) 64%,
+    color-mix(in srgb, currentColor 10%, transparent) 86%,
+    transparent
+  );
+  transition:
+    opacity 0.4s,
+    height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s;
+}
+
+.nav-kabut[data-tampil] {
+  opacity: 0.92;
+}
+
+/* Saat daftar menu terbuka, kabutnya pekat di belakang tulisan lalu habis di bawahnya */
+.nav-kabut[data-buka] {
+  height: 27rem;
+  opacity: 1;
+  background: linear-gradient(180deg, currentColor 58%, color-mix(in srgb, currentColor 55%, transparent) 80%, transparent);
+}
+
+.nav-kabut[data-buka="penuh"] {
+  height: 100lvh;
+  background: linear-gradient(180deg, currentColor 72%, color-mix(in srgb, currentColor 86%, transparent));
+}
+
+.nav-daftar {
+  animation: nav-daftar 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nav-daftar {
   from {
     opacity: 0;
-    transform: scale(1.7) rotate(-14deg);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(-4deg);
+    transform: translateY(-6px);
   }
 }
 
-/* Layar kasir rebah di bawah lalu berdiri tegak saat digulir */
-.layar-panggung {
-  perspective: 1600px;
+/* Nomor meja dan angka laporan: tulisan yang memendarkan warna lampunya sendiri */
+.hud-cahaya {
+  text-shadow:
+    0 0 0.12em rgb(var(--sinar) / 0.5),
+    0 0 0.45em rgb(var(--sinar) / 0.85),
+    0 0 1.2em rgb(var(--sinar) / 0.6),
+    0 0.05em 0.7em rgb(5 16 18 / 0.6);
 }
 
-@supports (animation-timeline: view()) {
-  .layar-tegak {
-    transform-origin: 50% 100%;
-    animation: tegak linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 45%;
-  }
+.hud-cahaya:focus-visible > span,
+.hud-denah:focus-visible > span {
+  outline: 3px solid #fff4e2;
+  outline-offset: 6px;
+  border-radius: 8px;
 }
 
-@keyframes tegak {
+/* Bintik kapur dipasang sebagai topeng gambar, jadi hanya dihitung sekali */
+.papan-kapur {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='290' height='150'%3E%3Cfilter id='k' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.7 2.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
+}
+
+/* Tiap baris tergores dari kiri ke kanan */
+.kapur {
+  animation: kapur 0.55s cubic-bezier(0.3, 0.6, 0.3, 1) calc(var(--i) * 80ms) both;
+}
+
+@keyframes kapur {
   from {
-    transform: rotateX(34deg) scale(0.92);
+    clip-path: inset(-20% 100% -20% 0);
   }
   to {
-    transform: none;
+    clip-path: inset(-20% -2% -20% 0);
   }
+}
+
+.kapur-bayar {
+  transition: color 0.2s;
+}
+
+.kapur-bayar:hover,
+.kapur-bayar:focus-visible {
+  color: #ffd2c0;
+  text-shadow: 0 0 0.5em rgb(255 110 60 / 0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .struk,
-  .cap,
-  .layar-tegak {
+  .kapur {
     animation: none;
   }
 }

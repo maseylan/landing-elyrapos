@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Fitur from "@/components/Fitur";
+import Cerita from "@/components/Cerita";
 import JenisUsaha from "@/components/JenisUsaha";
 import Ajakan from "@/components/Ajakan";
 import FAQAccordion from "@/components/FAQAccordion";
@@ -13,8 +12,7 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <Hero />
-        <Fitur />
+        <Cerita />
         <JenisUsaha />
         <Ajakan />
         <FAQAccordion />

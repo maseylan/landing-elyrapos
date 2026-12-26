@@ -52,19 +52,19 @@ export const MERCHANTS = [
   {
     name: "Restoran",
     body: "Denah meja, pesanan per meja, dan shift kru.",
-    image: "ruang-restoran",
+    image: "restoran-3d",
     href: "/restoran",
   },
   {
     name: "Kedai Kopi",
     body: "Menu cepat, stok bahan, dan pelanggan langganan.",
-    image: "kedai-kopi",
+    image: "kopi-3d",
     href: "/kedai-kopi",
   },
   {
     name: "Retail",
     body: "Ribuan produk, barcode, dan stok antar outlet.",
-    image: "toko-retail",
+    image: "retail-3d",
     href: "/retail",
   },
 ];
@@ -465,7 +465,7 @@ export const BUSINESS_PAGES: BusinessPage[] = [
     heroTitle: "Sajikan pengalaman terbaik di setiap cangkir dengan aplikasi kasir kedai kopi",
     heroDesc:
       "Dari latte hangat di pagi hari sampai cappuccino di malam hari, pastikan setiap pelanggan dilayani dengan cepat dan nyaman.",
-    heroImage: "kedai-kopi",
+    heroImage: "kopi-3d",
     statImage: "kafe-tanaman",
     mainTitle: "Susun menu kopi berdasarkan data penjualan yang akurat",
     features: [
@@ -516,7 +516,7 @@ export const BUSINESS_PAGES: BusinessPage[] = [
     eyebrow: "Restoran",
     heroTitle: "Layani tamu restoran lebih cepat dengan aplikasi kasir Elyra",
     heroDesc: "Fitur operasional lengkap untuk restoran Anda, dibalut tampilan yang mudah dipahami.",
-    heroImage: "restoran-malam",
+    heroImage: "restoran-3d",
     statImage: "hidangan-restoran",
     mainTitle: "Layanan yang membuat pelanggan betah kembali",
     features: [
@@ -571,7 +571,7 @@ export const BUSINESS_PAGES: BusinessPage[] = [
     eyebrow: "Retail",
     heroTitle: "Aplikasi kasir toko untuk mencatat penjualan dan stok usaha ritel Anda",
     heroDesc: "Sistem kasir yang menyesuaikan kebutuhan Anda, dari toko kecil sampai jaringan ritel.",
-    heroImage: "toko-retail",
+    heroImage: "retail-3d",
     statImage: "toko-pakaian",
     mainTitle: "Jualan Lebih Banyak, Kapan pun Dibutuhkan",
     features: [

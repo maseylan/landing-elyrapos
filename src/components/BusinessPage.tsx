@@ -45,23 +45,27 @@ export default function BusinessPage({ page }: { page: BusinessPageData }) {
     <>
       <Navbar />
       <main>
-        <section className="relative flex min-h-svh items-center">
-          <Image src={page.heroImage} alt={page.eyebrow} fill sizes="100vw" priority className="object-cover" />
-          <div className="absolute inset-0 bg-black/60" />
-          <div className="relative mx-auto w-full max-w-7xl px-4 py-24 lg:px-6">
-            <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
+        <section data-nav="gelap" className="relative flex min-h-[92svh] items-end overflow-hidden bg-[#0a1b1e] text-[#fff4e2] lg:items-center">
+          <Image src={page.heroImage} alt={page.eyebrow} fill sizes="max(100vw, 123vh)" priority className="object-cover object-[68%_50%]" />
+          {/* Teduh hanya di sisi tulisan dan menu, supaya warna gambarnya tetap utuh */}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_27_30/0.8),transparent_18%),linear-gradient(0deg,#0a1b1e_10%,rgb(10_27_30/0.86)_44%,transparent_70%)] lg:bg-[linear-gradient(180deg,rgb(10_27_30/0.8),transparent_18%),linear-gradient(0deg,#0a1b1e,transparent_26%),linear-gradient(90deg,rgb(10_27_30/0.94)_14%,rgb(10_27_30/0.66)_40%,transparent_66%)]" />
+          <div className="relative mx-auto w-full max-w-7xl px-4 pb-8 lg:px-6 lg:pb-0">
+            <h1 className="max-w-[16ch] text-[2.15rem] leading-[1.04] font-extrabold tracking-[-0.04em] text-balance sm:text-5xl lg:text-[clamp(2.8rem,4vw,4rem)]">
               {page.heroTitle}
             </h1>
-            <p className="mt-4 max-w-xl leading-relaxed text-white/80">{page.heroDesc}</p>
+            <p className="mt-4 max-w-md leading-relaxed text-[#fff4e2]/90 lg:mt-6 lg:text-lg">{page.heroDesc}</p>
             <Link
               href={demoHref}
               target="_blank"
-              className="mt-8 inline-flex rounded-lg bg-mint px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white"
+              className="mt-7 inline-flex rounded-lg bg-mint px-7 py-4 font-extrabold text-ink transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.97]"
             >
               Jadwalkan Demo
             </Link>
           </div>
         </section>
+        <div aria-hidden className="fajar h-44 lg:h-64">
+          <div data-nav="gelap" className="h-[66%]" />
+        </div>
 
         {page.statText && (
           <section className="py-16 lg:py-24">

@@ -23,7 +23,7 @@ export default function FaqTabs() {
     <section className="py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 lg:px-6">
         <div className="grid gap-10 lg:grid-cols-[280px_1fr]">
-          <aside>
+          <aside className="min-w-0">
             <ul className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-0 lg:overflow-visible lg:pb-0">
               {FAQ_TABS.map((t) => (
                 <li key={t.id} className="shrink-0">

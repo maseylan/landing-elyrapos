@@ -54,14 +54,14 @@ export default function PageTransition() {
   return (
     <div
       aria-hidden
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white transition-opacity ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0a1b1e] transition-opacity ${
         show && !fading ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       style={{ transitionDuration: `${fading ? FADE_OUT_MS : FADE_IN_MS}ms` }}
     >
-      <Image src="logo" alt="" width={180} height={48} priority />
-      <span className="mt-6 h-1 w-24 overflow-hidden rounded-full bg-mint-soft">
-        <span className="loading-bar-fill" />
+      <Image src="logo" alt="" width={180} height={53} priority className="brightness-0 invert" />
+      <span className="mt-6 h-1 w-24 overflow-hidden rounded-full bg-white/15">
+        {show && <span className="loading-bar-fill" />}
       </span>
     </div>
   );

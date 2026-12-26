@@ -20,7 +20,7 @@ export default function FaqPage() {
         <FaqHero />
         <FaqTabs />
 
-        <section className="border-t border-line bg-mint-soft/50 py-10">
+        <section className="pb-16 lg:pb-24">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center lg:flex-row lg:px-6 lg:text-left">
             <div>
               <h2 className="text-xl font-extrabold sm:text-2xl">Masih ada pertanyaan? Hubungi kami</h2>

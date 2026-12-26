@@ -8,9 +8,9 @@ export default function SEOArticle({ article = SEO_ARTICLE }: { article?: typeof
   const visible = expanded ? article.paragraphs : article.paragraphs.slice(0, 1);
 
   return (
-    <section className="border-t border-line bg-mint-soft/50 py-16 lg:py-24">
-      <div className="mx-auto max-w-3xl px-4 lg:px-6">
-        <h2 className="text-2xl font-extrabold text-ink">{article.title}</h2>
+    <section className="mx-auto max-w-7xl px-4 py-14 lg:px-6 lg:pb-28">
+      <div className="max-w-3xl lg:ml-auto lg:w-7/12 lg:max-w-none">
+        <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-balance text-ink">{article.title}</h2>
         <div className="mt-6 space-y-6">
           {visible.map((p) => (
             <article key={p.heading}>
