@@ -48,7 +48,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 lg:px-6">
         <Link href="/" className="shrink-0">
           <Image
-            src="/logo.webp"
+            src="logo"
             alt="Elyra POS"
             width={110}
             height={30}

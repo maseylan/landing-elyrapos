@@ -5,10 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 
 // ponytail: timing transisi, utak-atik di sini
-const FADE_IN_MS = 200;
-const PUSH_DELAY_MS = 250;
-const MIN_DISPLAY_MS = 250;
-const FADE_OUT_MS = 400;
+const FADE_IN_MS = 120;
+const PUSH_DELAY_MS = 0;
+const MIN_DISPLAY_MS = 0;
+const FADE_OUT_MS = 200;
 
 export default function PageTransition() {
   const router = useRouter();
@@ -59,7 +59,7 @@ export default function PageTransition() {
       }`}
       style={{ transitionDuration: `${fading ? FADE_OUT_MS : FADE_IN_MS}ms` }}
     >
-      <Image src="/logo.webp" alt="" width={180} height={48} priority />
+      <Image src="logo" alt="" width={180} height={48} priority />
       <span className="mt-6 h-1 w-24 overflow-hidden rounded-full bg-mint-soft">
         <span className="loading-bar-fill" />
       </span>

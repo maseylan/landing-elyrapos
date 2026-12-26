@@ -22,7 +22,7 @@ function FeatureBlock({ f, i }: { f: BusinessPageData["features"][number]; i: nu
       className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${i % 2 === 1 ? "lg:[direction:rtl]" : ""}`}
     >
       <div className="overflow-hidden rounded-2xl shadow-lg lg:[direction:ltr]">
-        <Image src={f.image} alt={f.title} width={1280} height={800} className="h-full w-full object-cover" />
+        <Image src={f.image} alt={f.title} width={1280} height={800} sizes="(min-width: 1024px) 600px, 100vw" className="aspect-[8/5] h-full w-full object-cover" />
       </div>
       <div className="lg:[direction:ltr]">
         <h3 className="text-2xl font-extrabold leading-snug text-ink">{f.title}</h3>
@@ -46,7 +46,7 @@ export default function BusinessPage({ page }: { page: BusinessPageData }) {
       <Navbar />
       <main>
         <section className="relative flex min-h-svh items-center">
-          <Image src={page.heroImage} alt={page.eyebrow} fill priority className="object-cover" />
+          <Image src={page.heroImage} alt={page.eyebrow} fill sizes="100vw" priority className="object-cover" />
           <div className="absolute inset-0 bg-black/60" />
           <div className="relative mx-auto w-full max-w-7xl px-4 py-24 lg:px-6">
             <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
@@ -67,7 +67,7 @@ export default function BusinessPage({ page }: { page: BusinessPageData }) {
           <section className="py-16 lg:py-24">
             <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-2 lg:gap-16 lg:px-6">
               <div className="overflow-hidden rounded-2xl shadow-lg">
-                <Image src={page.statImage} alt="" width={1280} height={800} className="h-full w-full object-cover" />
+                <Image src={page.statImage} alt="" width={1280} height={800} sizes="(min-width: 1024px) 600px, 100vw" className="aspect-[8/5] h-full w-full object-cover" />
               </div>
               <p className="text-3xl font-extrabold leading-snug text-ink lg:text-4xl">{page.statText}</p>
             </div>

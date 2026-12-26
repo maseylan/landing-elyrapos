@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 lg:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <Image src="/logo.webp" alt="Elyra POS" width={140} height={38} />
+            <Image src="logo" alt="Elyra POS" width={140} height={41} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               Aplikasi kasir berbasis cloud untuk mencatat transaksi, mengatur stok, dan membaca laporan usaha, semua dalam satu sistem.
             </p>

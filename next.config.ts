@@ -5,12 +5,11 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    // Harus sama dengan ukuran berkas di bucket R2 elyrapos-cdn
+    imageSizes: [160, 320],
+    deviceSizes: [640, 1080, 1920],
   },
 };
 

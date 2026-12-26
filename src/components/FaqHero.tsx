@@ -5,7 +5,8 @@ export default function FaqHero() {
   return (
     <section className="relative min-h-svh overflow-hidden">
       <Image
-        src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=80"
+        src="tim-laptop"
+        sizes="100vw"
         alt=""
         fill
         priority

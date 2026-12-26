@@ -48,107 +48,23 @@ export const NAV_LINKS = [
   { label: "FAQ", href: "/faq" },
 ];
 
-export const HERO_SLIDES = [
-  {
-    image:
-      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80",
-    title: "Semua Kebutuhan Transaksi Bisnis, Cukup Satu Aplikasi",
-    subtitle: "",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1920&q=80",
-    title: "Kendalikan Usaha Lebih Cepat dan Lebih Lincah",
-    subtitle:
-      "Pantau stok dan kinerja usaha secara akurat dari laporan real-time, lalu ambil keputusan tanpa menunggu lama.",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=80",
-    title: "Semua Data Usaha Terpantau dalam Satu Layar",
-    subtitle:
-      "Stok antar outlet, promosi pelanggan, dan laporan transaksi tampil ringkas di satu sistem.",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1556742031-c6961e8560b0?auto=format&fit=crop&w=1920&q=80",
-    title: "Aplikasi Kasir yang Menyesuaikan Cara Kerja Bisnis Anda",
-    subtitle:
-      "Satu sistem yang fleksibel untuk berbagai jenis usaha. Atur sesuai kebutuhan, tanpa repot.",
-  },
-];
-
-export const FEATURE_VIDEO = {
-  image:
-    "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1280&q=80",
-  title: "Pantau Usaha dengan Sat-set!",
-  body: "Dengan Backoffice Elyra POS, operasional dan keuangan usaha Anda lebih tertata setiap hari.",
-  items: [
-    "Atur seluruh operasional usaha langsung dari Backoffice yang ringkas.",
-    "Gali wawasan dari data penjualan yang selalu terbarui.",
-  ],
-};
-
-export const FEATURES = [
-  {
-    eyebrow: "Elyra Point of Sale",
-    title: "Pusatkan pencatatan transaksi Anda dengan Aplikasi Kasir Elyra",
-    body: "Setiap transaksi menyimpan informasi berharga, dari produk favorit hingga jam sibuk. Elyra POS merangkumnya menjadi data siap pakai untuk menjual lebih banyak.",
-    image:
-      "https://images.unsplash.com/photo-1556742031-c6961e8560b0?auto=format&fit=crop&w=1280&q=80",
-    link: { label: "Pelajari", href: "/faq#pos" },
-  },
-  {
-    eyebrow: "Manajemen Stok",
-    title: "Stok semua outlet terlihat jelas, tanpa pusing",
-    body: "Ikuti pergerakan stok setiap saat, dapatkan peringatan saat barang hampir habis, dan samakan persediaan antar outlet cukup dari satu layar.",
-    image:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1280&q=80",
-    reversed: true,
-  },
-  {
-    eyebrow: "Manajemen Meja",
-    title: "Denah meja dan pesanan jadi cepat dan tepat",
-    body: "Catat pesanan langsung ke meja lewat denah interaktif, jadi kru tahu meja mana yang kosong dan pesanan mana milik siapa.",
-    image:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1280&q=80",
-    link: { label: "Pelajari", href: "/faq#meja" },
-  },
-];
-
-export const FULL_BANNERS = [
-  {
-    image:
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80",
-    title: "Satu alur kasir untuk semua pesanan",
-    body: "Setiap pesanan tercatat di alur kasir yang sama, lengkap dengan meja dan metode pembayarannya. Praktis, tanpa pencatatan ganda."
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1920&q=80",
-    title: "Siap Mendampingi Jaringan Usaha yang Lebih Besar",
-    body: "Kami mendampingi jaringan toko dan ritel dengan solusi POS yang disesuaikan serta tim pendamping khusus.",
-    link: { label: "Konsultasi sekarang!", href: `https://wa.me/${SITE.whatsapp}` },
-  },
-];
-
 export const MERCHANTS = [
   {
     name: "Restoran",
-    image:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80",
+    body: "Denah meja, pesanan per meja, dan shift kru.",
+    image: "ruang-restoran",
     href: "/restoran",
   },
   {
     name: "Kedai Kopi",
-    image:
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=80",
+    body: "Menu cepat, stok bahan, dan pelanggan langganan.",
+    image: "kedai-kopi",
     href: "/kedai-kopi",
   },
   {
     name: "Retail",
-    image:
-      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=80",
+    body: "Ribuan produk, barcode, dan stok antar outlet.",
+    image: "toko-retail",
     href: "/retail",
   },
 ];
@@ -549,31 +465,26 @@ export const BUSINESS_PAGES: BusinessPage[] = [
     heroTitle: "Sajikan pengalaman terbaik di setiap cangkir dengan aplikasi kasir kedai kopi",
     heroDesc:
       "Dari latte hangat di pagi hari sampai cappuccino di malam hari, pastikan setiap pelanggan dilayani dengan cepat dan nyaman.",
-    heroImage:
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=80",
-    statImage:
-      "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1280&q=80",
+    heroImage: "kedai-kopi",
+    statImage: "kafe-tanaman",
     mainTitle: "Susun menu kopi berdasarkan data penjualan yang akurat",
     features: [
       {
         title: "Kenali pelanggan setia Anda",
         body: "Program loyalitas membantu Anda mengenal pelanggan langganan. Cermati pesanan favorit dan jam kunjungan mereka, lalu rancang promo di waktu-waktu lengang yang terasa personal.",
-        image:
-          "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1280&q=80",
+        image: "kafe-tanaman",
         link: { label: "Pelajari", href: "/faq#pos" },
       },
       {
         title: "Laporan harian jadi sumber ide menu baru",
         body: "Dari laporan harian Elyra POS, menu paling laris dan paling disukai terlihat jelas. Susun menu berikutnya berdasarkan data, bukan tebakan.",
-        image:
-          "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1280&q=80",
+        image: "racikan-kopi",
         link: { label: "Pelajari", href: "/faq#laporan" },
       },
       {
         title: "Stok tidak lagi jadi tebak-tebakan",
         body: "Stok setiap produk terpantau real-time. Laporan stok menipis membantu Anda menjadwalkan restock sebelum pelanggan kehabisan.",
-        image:
-          "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1280&q=80",
+        image: "biji-kopi",
         link: { label: "Pelajari", href: "/faq#pos" },
       },
     ],
@@ -605,37 +516,31 @@ export const BUSINESS_PAGES: BusinessPage[] = [
     eyebrow: "Restoran",
     heroTitle: "Layani tamu restoran lebih cepat dengan aplikasi kasir Elyra",
     heroDesc: "Fitur operasional lengkap untuk restoran Anda, dibalut tampilan yang mudah dipahami.",
-    heroImage:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80",
-    statImage:
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1280&q=80",
+    heroImage: "restoran-malam",
+    statImage: "hidangan-restoran",
     mainTitle: "Layanan yang membuat pelanggan betah kembali",
     features: [
       {
         title: "Pelayanan dan penjualan berjalan makin baik",
         body: "Denah meja interaktif memudahkan kasir melihat meja yang kosong dan memastikan pesanan sampai ke pelanggan yang benar. Pantau jam kunjungan terpadat untuk menyusun jadwal kru.",
-        image:
-          "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1280&q=80",
+        image: "ruang-restoran",
         link: { label: "Pelajari", href: "/faq#meja" },
       },
       {
         title: "Pantau data penjualan real-time dari mana saja",
         body: "Rekap penjualan, pendapatan bersih, dan metode pembayaran bisa diintip dari perangkat pribadi Anda kapan saja.",
-        image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1280&q=80",
+        image: "grafik-data",
         link: { label: "Pelajari", href: "/faq#laporan" },
       },
       {
         title: "Dua perangkat bisa berjalan bersamaan",
         body: "Satu perangkat untuk kasir, satu lagi untuk pembayaran atau menerima pesanan, jadi risiko salah hitung berkurang saat restoran paling ramai.",
-        image:
-          "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1280&q=80",
+        image: "kasir-tablet",
       },
       {
         title: "Shift dan setoran kasir terkelola otomatis",
         body: "Kasir buka-tutup shift dengan rapi, setoran dihitung otomatis, dan laporan per shift memudahkan Anda menilai kinerja kru.",
-        image:
-          "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1280&q=80",
+        image: "koki-dapur",
       },
     ],
     article: {
@@ -666,31 +571,26 @@ export const BUSINESS_PAGES: BusinessPage[] = [
     eyebrow: "Retail",
     heroTitle: "Aplikasi kasir toko untuk mencatat penjualan dan stok usaha ritel Anda",
     heroDesc: "Sistem kasir yang menyesuaikan kebutuhan Anda, dari toko kecil sampai jaringan ritel.",
-    heroImage:
-      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=80",
-    statImage:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1280&q=80",
+    heroImage: "toko-retail",
+    statImage: "toko-pakaian",
     mainTitle: "Jualan Lebih Banyak, Kapan pun Dibutuhkan",
     features: [
       {
         title: "Ribuan produk, satu tampilan yang ringkas",
         body: "Produk, stok, dan harga terangkum dalam satu sistem. Pencarian produk hanya butuh hitungan detik, penting saat toko sedang ramai.",
-        image:
-          "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=1280&q=80",
+        image: "rak-pakaian",
         link: { label: "Pelajari", href: "/faq#pos" },
       },
       {
         title: "Kenali pelanggan lewat data penjualan",
         body: "Lihat produk yang paling dicari dan siapa pelanggan paling setia, lalu rancang promosi dan loyalty yang tepat sasaran.",
-        image:
-          "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1280&q=80",
+        image: "toko-pakaian",
         link: { label: "Pelajari", href: "/faq#pos" },
       },
       {
         title: "Keputusan bisnis berdasar fakta penjualan",
         body: "Produk terlaris, jam ramai, dan metode pembayaran favorit tampil dalam laporan real-time sebagai bahan langkah bisnis selanjutnya.",
-        image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1280&q=80",
+        image: "laporan-laptop",
         link: { label: "Pelajari", href: "/faq#laporan" },
       },
     ],
