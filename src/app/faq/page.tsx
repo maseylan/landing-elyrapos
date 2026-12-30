@@ -7,9 +7,9 @@ import FloatingContact from "@/components/FloatingContact";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Pusat Bantuan | Elyra POS",
+  title: "Pusat bantuan | Elyra POS",
   description:
-    "Elyra POS selalu siap membantu Anda. Temukan jawaban pertanyaan umum, cara berlangganan, dan cara menggunakan aplikasi kasir Elyra POS.",
+    "Jawaban tentang paket, denah meja, karyawan, dan laporan di Elyra POS.",
 };
 
 export default function FaqPage() {
@@ -23,7 +23,7 @@ export default function FaqPage() {
         <section className="pb-16 lg:pb-24">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center lg:flex-row lg:px-6 lg:text-left">
             <div>
-              <h2 className="text-xl font-extrabold sm:text-2xl">Masih ada pertanyaan? Hubungi kami</h2>
+              <h2 className="text-xl font-extrabold sm:text-2xl">Masih ada pertanyaan?</h2>
               <p className="mt-1 text-muted">
                 Tim kami siap memandu Anda mengenal Elyra POS dan langkah-langkah penggunaannya.
               </p>
@@ -34,7 +34,7 @@ export default function FaqPage() {
               rel="noopener noreferrer"
               className="shrink-0 rounded-lg bg-brand px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
             >
-              Hubungi Kami
+              Tanya lewat WhatsApp
             </a>
           </div>
         </section>

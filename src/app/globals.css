@@ -38,6 +38,11 @@ section[id],
   animation: fadeUp 0.3s ease-out both;
 }
 
+/* Slogan di berkas logo terlalu kecil untuk dibaca di menu dan footer, jadi yang tampil hanya lambang dan namanya */
+.logo-saja {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 32% 70%, 32% 100%, 0 100%);
+}
+
 /* Malam di bab terakhir berlanjut ke fajar, lalu menyambung ke bagian terang di bawahnya */
 .fajar {
   /* Menindih satu piksel terakhir gambar di atasnya, yang bisa lolos dari gradien di layar berskala pecahan */

@@ -36,7 +36,7 @@ export default function PricingFeatures() {
   return (
     <section className="py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 lg:px-6">
-        <h2 className="text-center text-2xl font-extrabold sm:text-3xl lg:text-4xl">Perbandingan Fitur Paket</h2>
+        <h2 className="text-center text-2xl font-extrabold sm:text-3xl lg:text-4xl">Perbandingan fitur paket</h2>
 
         <div className="mt-10 hidden overflow-hidden rounded-2xl border border-line lg:block">
           <div className="grid grid-cols-[1.5fr_1fr_1fr]">

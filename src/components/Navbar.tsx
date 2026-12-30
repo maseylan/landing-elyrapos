@@ -5,8 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { NAV_LINKS, NAV_MENUS, SITE } from "@/lib/site";
 
-type Item = string | { label: string; href: string };
-const tautan = (menu: (typeof NAV_MENUS)[number]) => menu.children.flatMap((g): Item[] => g.items).map((i) => (typeof i === "string" ? { label: i, href: "/#layanan" } : i));
+const tautan = (menu: (typeof NAV_MENUS)[number]) => menu.children.flatMap((g) => g.items);
 const keluar = (href: string) => (href.startsWith("http") ? "_blank" : undefined);
 
 /** Menu tanpa bilah: melebur saat gulir turun, muncul saat gulir naik, dan warnanya mengikuti bagian [data-nav="gelap"] di bawahnya. */
@@ -81,7 +80,7 @@ export default function Navbar() {
 
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 lg:h-20 lg:px-6">
         <Link href="/" className="shrink-0">
-          <Image src="logo" alt="Elyra POS" width={110} height={30} priority className={`transition-[filter] duration-300 ${gelap ? "brightness-0 invert" : ""}`} />
+          <Image src="logo" alt="Elyra POS" width={110} height={30} priority className={`logo-saja transition-[filter] duration-300 ${gelap ? "brightness-0 invert" : ""}`} />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setOpen(null)}>
@@ -119,7 +118,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-6 lg:flex">
           <Link href={SITE.appUrl} className={`py-3 text-[0.95rem] font-semibold ${teks}`}>
-            Log in
+            Masuk
           </Link>
           <Link href={SITE.registerUrl} className={`py-3 text-[0.95rem] font-extrabold transition-colors duration-300 ${gelap ? "text-[#5cf0b8] hover:text-white" : "text-brand hover:text-ink"}`}>
             Coba Gratis
@@ -151,7 +150,7 @@ export default function Navbar() {
             </div>
           ))}
           <div className="flex flex-wrap gap-x-7">
-            {[...NAV_LINKS, { label: "Log in", href: SITE.appUrl }].map((link) => (
+            {[...NAV_LINKS, { label: "Masuk", href: SITE.appUrl }].map((link) => (
               <Link key={link.label} href={link.href} target={keluar(link.href)} className={`py-2.5 text-lg font-bold ${teks}`}>
                 {link.label}
               </Link>

@@ -14,28 +14,23 @@ export const NAV_MENUS = [
     label: "Layanan",
     children: [
       {
-        group: "Jualan Offline",
         items: [
-          "Point of Sale",
-          "Manajemen Stok",
-          "Manajemen Meja",
+          { label: "Kasir", href: "/#kasir" },
+          { label: "Stok", href: "/#stok" },
+          { label: "Meja", href: "/#meja" },
+          { label: "Laporan", href: "/#laporan" },
         ],
-      },
-      {
-        group: "Lainnya",
-        items: [{ label: "Laporan & Analitik", href: "/faq#laporan" }],
       },
     ],
   },
   {
-    label: "Solusi Bisnis",
+    label: "Jenis usaha",
     children: [
       {
-        group: "",
         items: [
           { label: "Restoran", href: "/restoran" },
-          { label: "Kedai Kopi", href: "/kedai-kopi" },
-          { label: "Retail", href: "/retail" },
+          { label: "Kedai kopi", href: "/kedai-kopi" },
+          { label: "Toko", href: "/retail" },
         ],
       },
     ],
@@ -44,7 +39,7 @@ export const NAV_MENUS = [
 
 export const NAV_LINKS = [
   { label: "Harga", href: "/pricing" },
-  { label: "Hubungi Kami", href: `https://wa.me/${SITE.whatsapp}` },
+  { label: "Chat WhatsApp", href: `https://wa.me/${SITE.whatsapp}` },
   { label: "FAQ", href: "/faq" },
 ];
 
@@ -56,14 +51,14 @@ export const MERCHANTS = [
     href: "/restoran",
   },
   {
-    name: "Kedai Kopi",
+    name: "Kedai kopi",
     body: "Menu cepat, stok bahan, dan pelanggan langganan.",
     image: "kopi-3d",
     href: "/kedai-kopi",
   },
   {
-    name: "Retail",
-    body: "Ribuan produk, barcode, dan stok antar outlet.",
+    name: "Toko",
+    body: "Ribuan produk, barcode, dan stok antaroutlet.",
     image: "retail-3d",
     href: "/retail",
   },
@@ -94,18 +89,18 @@ export const FAQ_ITEMS = [
 ];
 
 export const SEO_ARTICLE = {
-  title: "Tentang Aplikasi Kasir",
+  title: "Tentang aplikasi kasir",
   paragraphs: [
     {
-      heading: "Aplikasi Kasir Cloud: Transaksi Lancar, Efisiensi Naik",
-      body: "Aplikasi kasir berbasis cloud mencatat setiap transaksi penjualan secara digital dan otomatis. Karena datanya tersimpan di server, Anda bisa memantau penjualan dari mana saja asalkan ada koneksi internet.",
+      heading: "Cara kerja aplikasi kasir online",
+      body: "Setiap transaksi yang dibayar di kasir langsung tersimpan di server. Karena itu penjualan toko bisa dilihat dari mana saja, asalkan ada koneksi internet.",
     },
     {
-      heading: "Aplikasi Kasir vs Mesin Kasir Konvensional",
-      body: "Kalau mesin kasir konvensional cuma menghitung nominal, aplikasi kasir modern mengelola lebih banyak: produk, stok, diskon, sampai laporan laba rugi, semuanya dalam satu sistem yang mudah dipakai kasir maupun pemilik usaha.",
+      heading: "Bedanya dengan mesin kasir biasa",
+      body: "Mesin kasir biasa hanya menjumlahkan harga. Di aplikasi kasir, transaksi yang sama juga mengurangi stok, menghitung diskon, dan masuk ke laporan laba rugi.",
     },
     {
-      heading: "Mengelola Penjualan Offline dan Online",
+      heading: "Mengelola penjualan offline dan online",
       body: "Dengan Elyra POS, penjualan di outlet dan pesanan jarak jauh berjalan dalam satu alur yang sama. Laporan langsung terlihat real-time, jadi keputusan bisnis bisa diambil lebih cepat.",
     },
   ],
@@ -115,24 +110,24 @@ export const FOOTER_COLUMNS = [
   {
     title: "Layanan",
     links: [
-      { label: "Point of Sale", href: "/#layanan" },
-      { label: "Manajemen Stok", href: "/#layanan" },
-      { label: "Manajemen Meja", href: "/#layanan" },
+      { label: "Kasir", href: "/#kasir" },
+      { label: "Stok", href: "/#stok" },
+      { label: "Meja", href: "/#meja" },
     ],
   },
   {
-    title: "Solusi Bisnis",
+    title: "Jenis usaha",
     links: [
       { label: "Restoran", href: "/restoran" },
-      { label: "Kedai Kopi", href: "/kedai-kopi" },
-      { label: "Retail", href: "/retail" },
+      { label: "Kedai kopi", href: "/kedai-kopi" },
+      { label: "Toko", href: "/retail" },
     ],
   },
   {
-    title: "Support",
+    title: "Bantuan",
     links: [
       { label: "FAQ", href: "/faq" },
-      { label: "Hubungi Kami", href: `https://wa.me/${SITE.whatsapp}` },
+      { label: "Chat WhatsApp", href: `https://wa.me/${SITE.whatsapp}` },
     ],
   },
 ];
@@ -150,57 +145,57 @@ export const PRICING_PLANS = [
   },
   {
     name: "Enterprise",
-    price: "Hubungi Kami",
+    price: "Harga sesuai kebutuhan",
     desc: "Solusi menyeluruh untuk bisnis berskala besar",
     popular: false,
-    cta: { label: "Hubungi Kami", href: WA_DEMO_HREF },
+    cta: { label: "Tanya harga lewat WhatsApp", href: WA_DEMO_HREF },
   },
 ];
-export const PRICING_PER = "Per Bulan";
+export const PRICING_PER = "per bulan";
 
 // nilai sel: "check" | "x" | teks bebas
 export const PRICING_FEATURES = [
   {
-    title: "POS Dasar",
+    title: "Kasir dan stok",
     rows: [
-      { name: "Aplikasi Kasir (POS)", values: ["check", "check"] },
-      { name: "Laporan & Dashboard Real-Time", values: ["check", "check"] },
-      { name: "Manajemen Stok", values: ["check", "check"] },
-      { name: "Promo & Diskon", values: ["check", "check"] },
+      { name: "Aplikasi kasir", values: ["check", "check"] },
+      { name: "Laporan & dashboard real-time", values: ["check", "check"] },
+      { name: "Manajemen stok", values: ["check", "check"] },
+      { name: "Promo & diskon", values: ["check", "check"] },
       {
-        name: "Manajemen Karyawan",
+        name: "Manajemen karyawan",
         values: ["Unlimited", "Unlimited"],
       },
     ],
   },
   {
-    title: "Penerimaan Pembayaran",
-    rows: [{ name: "E-Wallet & QRIS", values: ["check", "check"] }],
+    title: "Penerimaan pembayaran",
+    rows: [{ name: "E-wallet & QRIS", values: ["check", "check"] }],
   },
   {
-    title: "Operasional Toko Lanjutan",
+    title: "Operasional lanjutan",
     rows: [
-      { name: "Manajemen Meja & Denah", values: ["check", "check"] },
-      { name: "Inventori Lanjutan", values: ["check", "check"] },
+      { name: "Manajemen meja & denah", values: ["check", "check"] },
+      { name: "Inventori lanjutan", values: ["check", "check"] },
     ],
   },
   {
-    title: "Manajemen Hubungan Pelanggan",
+    title: "Pelanggan",
     rows: [
       {
-        name: "Database Pelanggan",
+        name: "Data pelanggan",
         values: ["Unlimited", "Unlimited"],
       },
-      { name: "Program Loyalty", values: ["check", "check"] },
+      { name: "Poin pelanggan", values: ["check", "check"] },
     ],
   },
   {
-    title: "Dukungan",
+    title: "Bantuan",
     rows: [
-      { name: "Edukasi & Pelatihan Online", values: ["x", "check"] },
-      { name: "Setup & Pelatihan Offline", values: ["x", "check"] },
-      { name: "Call Centre", values: ["x", "check"] },
-      { name: "Live Chat & WhatsApp", values: ["check", "check"] },
+      { name: "Edukasi & pelatihan online", values: ["x", "check"] },
+      { name: "Setup & pelatihan offline", values: ["x", "check"] },
+      { name: "Call centre", values: ["x", "check"] },
+      { name: "Live chat & WhatsApp", values: ["check", "check"] },
     ],
   },
 ];
@@ -212,18 +207,18 @@ export const FAQ_TABS = [
     title: "Elyra POS",
     subs: [
       {
-        name: "Pertanyaan Umum",
+        name: "Pertanyaan umum",
         items: [
           {
             q: "Apa itu Elyra POS?",
             a: [
-              "Elyra POS adalah aplikasi kasir berbasis cloud yang mencatat setiap transaksi toko Anda secara digital. Laporannya lengkap: transaksi harian, manajemen stok, promosi, hingga dashboard real-time, semuanya dalam satu layanan.",
+              "Elyra POS adalah aplikasi kasir yang mencatat setiap transaksi toko Anda secara digital. Laporannya lengkap: transaksi harian, manajemen stok, promosi, hingga dashboard real-time, semuanya dalam satu layanan.",
             ],
           },
           {
-            q: "Tipe bisnis seperti apa yang cocok menggunakan Elyra POS?",
+            q: "Usaha seperti apa yang cocok memakai Elyra POS?",
             a: [
-              "Hampir semua jenis usaha bisa memakai Elyra POS: FnB, retail, penyedia jasa, bisnis yang baru mulai, sampai usaha bercabang banyak. Daftar dan coba gratis; tim kami akan menunjukkan fitur yang paling cocok untuk bisnis Anda.",
+              "Restoran, kedai kopi, toko, dan penyedia jasa, dari yang baru mulai sampai yang bercabang banyak. Daftar dan coba gratis; tim kami akan menunjukkan fitur yang paling cocok untuk bisnis Anda.",
             ],
           },
           {
@@ -235,7 +230,7 @@ export const FAQ_TABS = [
           {
             q: "Apa yang harus saya siapkan untuk menggunakan Elyra POS?",
             a: [
-              "Cukup perangkat dengan browser modern (Chrome, Edge, atau Safari) dan koneksi internet. Aplikasi kasir dan backoffice bisa dibuka dari ponsel, tablet, maupun desktop.",
+              "Cukup perangkat dengan browser modern (Chrome, Edge, atau Safari) dan koneksi internet. Aplikasi kasir dan halaman kelolanya bisa dibuka dari HP, tablet, atau laptop.",
             ],
           },
           {
@@ -259,10 +254,10 @@ export const FAQ_TABS = [
         ],
       },
       {
-        name: "Cara Berlangganan",
+        name: "Cara berlangganan",
         items: [
           {
-            q: "Elyra POS",
+            q: "Bagaimana cara berlangganan?",
             a: [],
             steps: [
               "Daftar akun pada website kami di app.elyrapos.my.id.",
@@ -275,13 +270,13 @@ export const FAQ_TABS = [
         ],
       },
       {
-        name: "Cara Menggunakan",
+        name: "Cara menggunakan",
         items: [
           {
-            q: "Elyra POS",
-            a: ["Anda hanya perlu melakukan 3 langkah mudah ini untuk memulai:"],
+            q: "Bagaimana cara mulai berjualan?",
+            a: ["Tiga langkah untuk mulai:"],
             steps: [
-              "Login ke backoffice dari browser di ponsel, tablet, atau desktop Anda.",
+              "Masuk ke halaman kelola dari browser di HP, tablet, atau laptop.",
               "Tambahkan produk dan outlet usaha Anda.",
               "Mulai transaksi di aplikasi kasir.",
             ],
@@ -292,25 +287,25 @@ export const FAQ_TABS = [
   },
   {
     id: "meja",
-    title: "Manajemen Meja",
+    title: "Manajemen meja",
     subs: [
       {
-        name: "Pertanyaan Umum",
+        name: "Pertanyaan umum",
         items: [
           {
-            q: "Apa itu Manajemen Meja?",
+            q: "Apa itu manajemen meja?",
             a: [
               "Manajemen Meja membantu bisnis kuliner mengatur meja lewat denah interaktif: status setiap meja dan pesanannya terlihat dalam satu layar.",
             ],
           },
           {
-            q: "Apakah Manajemen Meja tersedia di semua paket?",
+            q: "Apakah manajemen meja tersedia di semua paket?",
             a: [
               "Fitur meja & denah tersedia di paket Pro dan Enterprise. Lihat perbandingan lengkapnya di halaman Harga.",
             ],
           },
           {
-            q: "Bagaimana cara kerja dine-in dengan meja?",
+            q: "Bagaimana meja dipakai untuk pesanan makan di tempat?",
             a: [
               "Kasir membuka shift, memilih meja pada denah, menambahkan pesanan, lalu memproses pembayaran saat pelanggan selesai. Pesanan satu meja tetap terkelompok sampai meja ditutup.",
             ],
@@ -318,10 +313,10 @@ export const FAQ_TABS = [
         ],
       },
       {
-        name: "Cara Menggunakan",
+        name: "Cara menggunakan",
         items: [
           {
-            q: "Bagaimana alur pemesanan dine-in?",
+            q: "Bagaimana urutan pesanan makan di tempat?",
             a: [],
             steps: [
               "Kasir membuka shift di aplikasi kasir.",
@@ -337,13 +332,13 @@ export const FAQ_TABS = [
   },
   {
     id: "karyawan",
-    title: "Karyawan & Outlet",
+    title: "Karyawan & outlet",
     subs: [
       {
-        name: "Pertanyaan Umum",
+        name: "Pertanyaan umum",
         items: [
           {
-            q: "Apa itu Manajemen Karyawan?",
+            q: "Apa itu manajemen karyawan?",
             a: [
               "Buat akun untuk setiap kasir dengan PIN masing-masing, batasi akses sesuai peran (owner, supervisor, kasir), dan pantau aktivitas karyawan dari backoffice.",
             ],
@@ -357,25 +352,25 @@ export const FAQ_TABS = [
           {
             q: "Bagaimana sistem shift bekerja?",
             a: [
-              "Setiap kasir membuka shift sebelum bertransaksi dan menutupnya di akhir sesi. Setoran dihitung otomatis dari transaksi shift tersebut dan tercatat di laporan.",
+              "Kasir membuka shift sebelum berjualan dan menutupnya di akhir jam kerja. Saat menutup, kasir menghitung uang di laci, lalu aplikasi menunjukkan berapa lebih atau kurangnya.",
             ],
           },
           {
             q: "Apakah Elyra POS mendukung banyak outlet?",
             a: [
-              "Ya. Setiap outlet punya stok, karyawan, dan laporan terpisah, sementara owner tetap bisa melihat seluruh outlet dalam satu dashboard.",
+              "Ya. Setiap outlet punya stok, karyawan, dan laporan sendiri, sedangkan pemilik tetap bisa melihat semua outlet di satu halaman.",
             ],
           },
         ],
       },
       {
-        name: "Cara Menggunakan",
+        name: "Cara menggunakan",
         items: [
           {
             q: "Bagaimana menambahkan karyawan?",
             a: [],
             steps: [
-              "Login sebagai owner di backoffice.",
+              "Masuk sebagai pemilik di halaman kelola.",
               "Buat outlet dan tambahkan karyawan dengan PIN masing-masing.",
               "Karyawan login ke aplikasi kasir menggunakan PIN dan membuka shift.",
             ],
@@ -386,10 +381,10 @@ export const FAQ_TABS = [
   },
   {
     id: "laporan",
-    title: "Laporan & Analitik",
+    title: "Laporan",
     subs: [
       {
-        name: "Pertanyaan Umum",
+        name: "Pertanyaan umum",
         items: [
           {
             q: "Laporan apa saja yang tersedia?",
@@ -404,25 +399,25 @@ export const FAQ_TABS = [
             ],
           },
           {
-            q: "Bisakah saya mengekspor laporan?",
-            a: ["Bisa. Laporan bisa diunduh dari backoffice kapan saja sesuai kebutuhan."],
+            q: "Bisakah laporannya diunduh?",
+            a: ["Bisa. Buka laporannya di halaman kelola, lalu tekan Unduh."],
           },
           {
-            q: "Bagaimana cara mengakses laporan?",
+            q: "Bagaimana cara membuka laporan?",
             a: [
-              "Login ke backoffice dari browser di ponsel atau desktop. Owner bisa melihat laporan seluruh outlet dari satu tampilan.",
+              "Masuk ke halaman kelola dari browser di HP atau laptop. Pemilik bisa melihat laporan semua outlet di satu tempat.",
             ],
           },
         ],
       },
       {
-        name: "Cara Menggunakan",
+        name: "Cara menggunakan",
         items: [
           {
             q: "Bagaimana melihat laporan penjualan?",
             a: [],
             steps: [
-              "Login ke backoffice.",
+              "Masuk ke halaman kelola.",
               "Buka menu laporan dan pilih periode yang diinginkan.",
               "Tentukan rentang tanggal, lalu tinjau atau unduh laporannya.",
             ],
@@ -457,17 +452,17 @@ export const BUSINESS_PAGES: BusinessPage[] = [
   {
     slug: "kedai-kopi",
     meta: {
-      title: "Aplikasi Kasir Kedai Kopi Berbasis Cloud | Elyra POS",
+      title: "Aplikasi kasir untuk kedai kopi | Elyra POS",
       description:
-        "Aplikasi kasir cafe berbasis cloud untuk kedai kopi: manajemen stok, program loyalitas, dan laporan penjualan real-time dalam satu sistem.",
+        "Aplikasi kasir untuk kedai kopi: manajemen stok, poin pelanggan, dan laporan penjualan real-time dalam satu sistem.",
     },
-    eyebrow: "Kedai Kopi",
-    heroTitle: "Sajikan pengalaman terbaik di setiap cangkir dengan aplikasi kasir kedai kopi",
+    eyebrow: "Kedai kopi",
+    heroTitle: "Catat pesanan kopi lengkap dengan ukuran, gula, dan topping",
     heroDesc:
-      "Dari latte hangat di pagi hari sampai cappuccino di malam hari, pastikan setiap pelanggan dilayani dengan cepat dan nyaman.",
+      "Kasir memilih dari layar, harganya terhitung sendiri, dan stoknya berkurang begitu pesanan dibayar.",
     heroImage: "kopi-3d",
     statImage: "kafe-tanaman",
-    mainTitle: "Susun menu kopi berdasarkan data penjualan yang akurat",
+    mainTitle: "Lihat menu mana yang paling laku",
     features: [
       {
         title: "Kenali pelanggan setia Anda",
@@ -477,31 +472,31 @@ export const BUSINESS_PAGES: BusinessPage[] = [
       },
       {
         title: "Laporan harian jadi sumber ide menu baru",
-        body: "Dari laporan harian Elyra POS, menu paling laris dan paling disukai terlihat jelas. Susun menu berikutnya berdasarkan data, bukan tebakan.",
+        body: "Halaman Ringkasan mengurutkan menu dari yang paling banyak terjual, untuk hari ini, 7 hari, atau 30 hari terakhir.",
         image: "racikan-kopi",
         link: { label: "Pelajari", href: "/faq#laporan" },
       },
       {
-        title: "Stok tidak lagi jadi tebak-tebakan",
-        body: "Stok setiap produk terpantau real-time. Laporan stok menipis membantu Anda menjadwalkan restock sebelum pelanggan kehabisan.",
+        title: "Lihat barang yang hampir habis",
+        body: "Isi batas minimum tiap produk. Yang sisanya sudah menyentuh batas itu tampil di halaman Stok menipis.",
         image: "biji-kopi",
         link: { label: "Pelajari", href: "/faq#pos" },
       },
     ],
     article: {
-      title: "Memajukan Kedai Kopi dengan Aplikasi Kasir Berbasis Cloud",
+      title: "Aplikasi kasir di kedai kopi",
       paragraphs: [
         {
-          heading: "Aplikasi Kasir Cafe untuk Bisnis Kopi yang Semakin Ramai",
-          body: "Bisnis kedai kopi terus bertumbuh dan persaingan makin ketat. Aplikasi kasir berbasis cloud mencatat setiap transaksi secara otomatis, sehingga waktu lebih banyak untuk melayani pelanggan dan menyempurnakan racikan Anda.",
+          heading: "Rekap penjualan selesai saat toko tutup",
+          body: "Setiap transaksi tercatat begitu dibayar, lengkap dengan metode bayarnya. Saat tutup, kasir tinggal menghitung uang di laci dan mencocokkannya.",
         },
         {
-          heading: "Manajemen Stok yang Akurat",
-          body: "Elyra POS memantau stok setiap produk secara real-time dan menampilkan daftar stok yang menipis. Anda tahu kapan harus restock tanpa menumpuk persediaan.",
+          heading: "Isi ulang stok tepat waktu",
+          body: "Elyra POS memantau stok setiap produk secara real-time dan menampilkan daftar stok yang menipis. Anda tahu kapan harus mengisi ulang tanpa menumpuk persediaan.",
         },
         {
-          heading: "Kenali Pelanggan Setia Anda",
-          body: "Dengan database pelanggan dan program loyalitas, Anda bisa menyapa pelanggan dengan promo yang relevan di waktu yang tepat. Pelanggan yang merasa dihargai akan kembali lagi dan lagi.",
+          heading: "Poin untuk pelanggan yang sering datang",
+          body: "Simpan nomor HP pelanggan, beri poin setiap belanja, lalu tukar poinnya dengan reward.",
         },
       ],
     },
@@ -509,19 +504,19 @@ export const BUSINESS_PAGES: BusinessPage[] = [
   {
     slug: "restoran",
     meta: {
-      title: "Aplikasi Kasir Restoran Berbasis Cloud | Elyra POS",
+      title: "Aplikasi kasir untuk restoran | Elyra POS",
       description:
         "Aplikasi kasir restoran dengan manajemen meja, denah interaktif, dan laporan real-time. Kelola operasional restoran Anda lebih praktis.",
     },
     eyebrow: "Restoran",
-    heroTitle: "Layani tamu restoran lebih cepat dengan aplikasi kasir Elyra",
-    heroDesc: "Fitur operasional lengkap untuk restoran Anda, dibalut tampilan yang mudah dipahami.",
+    heroTitle: "Denah meja, kasir, dan tiket dapur untuk restoran Anda",
+    heroDesc: "Kasir menekan mejanya, mencatat pesanan, lalu menerima pembayaran. Tiketnya ikut tercetak di printer dapur dan bar.",
     heroImage: "restoran-3d",
     statImage: "hidangan-restoran",
-    mainTitle: "Layanan yang membuat pelanggan betah kembali",
+    mainTitle: "Yang dikerjakan kasir restoran setiap hari",
     features: [
       {
-        title: "Pelayanan dan penjualan berjalan makin baik",
+        title: "Pilih meja langsung dari denah",
         body: "Denah meja interaktif memudahkan kasir melihat meja yang kosong dan memastikan pesanan sampai ke pelanggan yang benar. Pantau jam kunjungan terpadat untuk menyusun jadwal kru.",
         image: "ruang-restoran",
         link: { label: "Pelajari", href: "/faq#meja" },
@@ -538,24 +533,24 @@ export const BUSINESS_PAGES: BusinessPage[] = [
         image: "kasir-tablet",
       },
       {
-        title: "Shift dan setoran kasir terkelola otomatis",
-        body: "Kasir buka-tutup shift dengan rapi, setoran dihitung otomatis, dan laporan per shift memudahkan Anda menilai kinerja kru.",
+        title: "Uang di laci dicocokkan setiap tutup shift",
+        body: "Kasir menghitung uang di laci, lalu aplikasi menunjukkan berapa lebih atau kurangnya.",
         image: "koki-dapur",
       },
     ],
     article: {
-      title: "Aplikasi Kasir Restoran Berbasis Cloud untuk Operasional yang Lebih Tertata",
+      title: "Aplikasi kasir di restoran",
       paragraphs: [
         {
-          heading: "Aplikasi Kasir Restoran untuk Operasional yang Lebih Rapi",
+          heading: "Aplikasi kasir restoran untuk operasional yang lebih rapi",
           body: "Restoran modern butuh lebih dari sekadar mesin kasir. Dengan aplikasi kasir berbasis cloud, setiap transaksi, meja, dan pesanan tercatat otomatis dan tersinkron real-time di semua perangkat.",
         },
         {
-          heading: "Manajemen Meja dan Denah Interaktif",
+          heading: "Manajemen meja dan denah interaktif",
           body: "Denah meja digital memudahkan kasir melihat meja mana yang kosong dan mana yang sedang terisi. Pesanan tercatat ke meja yang benar, jadi pelayanan lebih cepat dan akurat.",
         },
         {
-          heading: "Laporan Penjualan Real-Time",
+          heading: "Laporan penjualan real-time",
           body: "Pantau pendapatan, menu terlaris, dan jam sibuk dari dashboard. Keputusan menu dan jadwal kru bisa diambil berdasarkan data yang selalu terbarui.",
         },
       ],
@@ -564,26 +559,26 @@ export const BUSINESS_PAGES: BusinessPage[] = [
   {
     slug: "retail",
     meta: {
-      title: "Aplikasi Kasir Toko Berbasis Cloud | Elyra POS",
+      title: "Aplikasi kasir untuk toko | Elyra POS",
       description:
-        "Aplikasi kasir toko untuk bisnis retail: kelola ribuan produk, stok, dan laporan penjualan real-time dalam satu sistem.",
+        "Aplikasi kasir untuk toko: kelola ribuan produk, stok, dan laporan penjualan real-time dalam satu sistem.",
     },
-    eyebrow: "Retail",
-    heroTitle: "Aplikasi kasir toko untuk mencatat penjualan dan stok usaha ritel Anda",
-    heroDesc: "Sistem kasir yang menyesuaikan kebutuhan Anda, dari toko kecil sampai jaringan ritel.",
+    eyebrow: "Toko",
+    heroTitle: "Catat penjualan dan stok toko dalam satu aplikasi kasir",
+    heroDesc: "Cari barang lewat nama, SKU, atau barcode, dan lihat stoknya di setiap outlet.",
     heroImage: "retail-3d",
     statImage: "toko-pakaian",
-    mainTitle: "Jualan Lebih Banyak, Kapan pun Dibutuhkan",
+    mainTitle: "Cari barang cepat saat antrean panjang",
     features: [
       {
         title: "Ribuan produk, satu tampilan yang ringkas",
-        body: "Produk, stok, dan harga terangkum dalam satu sistem. Pencarian produk hanya butuh hitungan detik, penting saat toko sedang ramai.",
+        body: "Produk, stok, dan harga terangkum dalam satu sistem. Untuk mencarinya, scan barcodenya atau ketik nama dan SKU-nya.",
         image: "rak-pakaian",
         link: { label: "Pelajari", href: "/faq#pos" },
       },
       {
         title: "Kenali pelanggan lewat data penjualan",
-        body: "Lihat produk yang paling dicari dan siapa pelanggan paling setia, lalu rancang promosi dan loyalty yang tepat sasaran.",
+        body: "Lihat produk yang paling laku dan berapa kali tiap pelanggan belanja, lalu atur promo dan poinnya.",
         image: "toko-pakaian",
         link: { label: "Pelajari", href: "/faq#pos" },
       },
@@ -595,18 +590,18 @@ export const BUSINESS_PAGES: BusinessPage[] = [
       },
     ],
     article: {
-      title: "Kelebihan Aplikasi Kasir Digital untuk Toko Anda",
+      title: "Kelebihan aplikasi kasir digital untuk toko Anda",
       paragraphs: [
         {
-          heading: "Aplikasi Kasir untuk Bisnis Retail",
+          heading: "Aplikasi kasir untuk toko",
           body: "Aplikasi kasir digital menggantikan cara manual yang rawan salah hitung. Setiap transaksi tercatat otomatis, stok terupdate real-time, dan laporan tersedia setiap saat.",
         },
         {
-          heading: "Manajemen Stok Real-Time",
-          body: "Pantau pergerakan stok antar outlet, terima peringatan saat stok menipis, dan rekonsiliasi persediaan dalam satu layar. Tidak ada lagi barang yang tak terdeteksi.",
+          heading: "Manajemen stok real-time",
+          body: "Pantau pergerakan stok antaroutlet, terima peringatan saat stok menipis, dan rekonsiliasi persediaan dalam satu layar. Tidak ada lagi barang yang tak terdeteksi.",
         },
         {
-          heading: "Laporan yang Menjadi Dasar Keputusan",
+          heading: "Laporan yang menjadi dasar keputusan",
           body: "Data penjualan harian, produk terlaris, hingga metode pembayaran favorit pelanggan membantu Anda menentukan strategi promosi dan pengadaan barang yang lebih tepat.",
         },
       ],

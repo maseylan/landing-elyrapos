@@ -20,7 +20,7 @@ export default function FloatingContact() {
       href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(SITE.whatsappText)}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Hubungi kami via WhatsApp"
+      aria-label="Chat WhatsApp"
       className={`fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-mint text-ink shadow-lg shadow-black/20 transition-[opacity,transform,visibility] duration-300 hover:scale-105 ${tampil ? "" : "invisible translate-y-4 opacity-0"}`}
     >
       <svg viewBox="0 0 32 32" className="h-7 w-7 fill-current">

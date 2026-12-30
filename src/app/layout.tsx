@@ -10,13 +10,13 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Aplikasi Kasir Online Berbasis Cloud untuk Bisnis Anda - Elyra POS",
+  title: "Aplikasi kasir untuk restoran, kedai kopi, dan toko | Elyra POS",
   description:
-    "Kelola transaksi, laporan penjualan, pembayaran digital, dan inventori usaha Anda dengan aplikasi kasir online berbasis cloud, Elyra POS.",
+    "Catat penjualan, cek stok, dan lihat laporan toko dari HP atau laptop.",
   openGraph: {
-    title: "Elyra POS - Aplikasi Kasir Berbasis Cloud",
+    title: "Elyra POS, aplikasi kasir untuk restoran, kedai kopi, dan toko",
     description:
-      "Catat transaksi, atur stok, dan baca laporan usaha real-time dalam satu aplikasi kasir cloud.",
+      "Catat penjualan, cek stok, dan lihat laporan toko dari HP atau laptop.",
     type: "website",
     locale: "id_ID",
   },

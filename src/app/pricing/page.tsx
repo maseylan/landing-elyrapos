@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 
 export const metadata: Metadata = {
-  title: "Harga - Elyra POS",
+  title: "Harga | Elyra POS",
   description:
     "Pilihan paket langganan Elyra POS: Free dan Enterprise. Bandingkan fitur setiap paket dan jadwalkan demo.",
 };

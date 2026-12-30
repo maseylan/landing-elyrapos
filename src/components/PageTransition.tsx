@@ -59,7 +59,7 @@ export default function PageTransition() {
       }`}
       style={{ transitionDuration: `${fading ? FADE_OUT_MS : FADE_IN_MS}ms` }}
     >
-      <Image src="logo" alt="" width={180} height={53} priority className="brightness-0 invert" />
+      <Image src="logo" alt="" width={180} height={53} priority className="logo-saja brightness-0 invert" />
       <span className="mt-6 h-1 w-24 overflow-hidden rounded-full bg-white/15">
         {show && <span className="loading-bar-fill" />}
       </span>

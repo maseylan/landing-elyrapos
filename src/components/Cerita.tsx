@@ -163,7 +163,7 @@ export default function Cerita() {
                     Meja {lunas.nomor} kosong lagi. Stok {lunas.pesanan[0].nama} {lunas.pesanan[0].stok} jadi {lunas.pesanan[0].stok - lunas.pesanan[0].jumlah}.
                   </p>
                   <p className="kapur mt-auto text-[1.55rem] font-semibold portrait:text-[2.2rem]" style={baris(4)}>
-                    Omzet hari ini
+                    Penjualan hari ini
                   </p>
                   <p className="kapur text-[3.4rem] leading-tight font-extrabold tracking-[-0.03em]" style={baris(5)}>
                     <Angka nilai={omzet} />
@@ -312,10 +312,10 @@ export default function Cerita() {
             Susun meja sesuai ruangan Anda, lalu lihat mana yang kosong, terisi, atau sudah dipesan. Pesanan menempel ke mejanya sampai dibayar.
           </Bab>
           <Bab nomor={3} judul="Kasir baru pun langsung paham">
-            Pilih menu dari fotonya, pesanan terkumpul di kanan, lalu checkout. Pesanan yang belum selesai bisa ditahan dulu saat antrean panjang.
+            Pilih menu dari fotonya, pesanan terkumpul di kanan, lalu bayar. Pesanan yang belum selesai bisa ditahan dulu saat antrean panjang.
           </Bab>
           <Bab nomor={4} judul="Tutup toko, laporannya sudah jadi" href="/faq#laporan" tautan="Lihat jenis laporannya">
-            Pendapatan, transaksi, dan metode pembayaran terkumpul sendiri. Tujuh tumpuk cangkir itu contoh penjualan seminggu, dalam juta rupiah.
+            Penjualan, transaksi, dan metode pembayaran terkumpul sendiri. Tujuh tumpuk cangkir itu contoh penjualan seminggu, dalam juta rupiah.
           </Bab>
         </div>
       </div>
@@ -325,7 +325,7 @@ export default function Cerita() {
 
 function Bab({ nomor, judul, children, href, tautan }: { nomor: number; judul: string; children: ReactNode; href?: string; tautan?: string }) {
   return (
-    <section data-bab={nomor} className="h-[170svh]">
+    <section id={BAB[nomor]} data-bab={nomor} className="h-[170svh]">
       <div className="sticky top-0 flex h-svh items-end pb-7 lg:items-start lg:pt-[30svh] lg:pb-0">
         <div className="mx-auto w-full max-w-7xl px-4 lg:px-6">
           <div data-di={nomor} className="max-w-md">
