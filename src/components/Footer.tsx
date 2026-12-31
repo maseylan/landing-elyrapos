@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { FOOTER_COLUMNS, SITE } from "@/lib/site";
 
 export default function Footer() {
@@ -12,8 +12,8 @@ export default function Footer() {
         <div className="mx-auto max-w-7xl px-4 pt-6 pb-14 lg:px-6">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
             <div className="lg:col-span-2">
-              <Image src="logo" alt="Elyra POS" width={140} height={41} className="logo-saja brightness-0 invert" />
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
+              <Logo width={140} terang />
+              <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/60">
                 Aplikasi kasir untuk mencatat transaksi, mengatur stok, dan membaca laporan usaha.
               </p>
             </div>

@@ -2,8 +2,8 @@
 
 export const SITE = {
   name: "Elyra POS",
-  appUrl: "https://app.elyrapos.my.id",
-  registerUrl: "https://app.elyrapos.my.id/register",
+  appUrl: "https://app.eylanstudio.online",
+  registerUrl: "https://app.eylanstudio.online/register",
   // TODO: ganti dengan nomor WhatsApp asli (format internasional tanpa +)
   whatsapp: "6285163675175",
   whatsappText: "Halo! Saya ingin mengetahui Elyra POS lebih lanjut.",
@@ -74,7 +74,7 @@ export const FAQ_ITEMS = [
   {
     question: "Bagaimana cara mulai memakai aplikasi kasir Elyra?",
     answer:
-      "Daftar dulu di app.elyrapos.my.id dan verifikasi email Anda. Ruang usaha langsung disiapkan otomatis. Setelah masuk, tinggal atur produk, buat outlet, lalu mulai bertransaksi.",
+      "Daftar dulu di app.eylanstudio.online dan verifikasi email Anda. Ruang usaha langsung disiapkan otomatis. Setelah masuk, tinggal atur produk, buat outlet, lalu mulai bertransaksi.",
   },
   {
     question: "Berapa biaya berlangganan Elyra POS?",
@@ -84,7 +84,7 @@ export const FAQ_ITEMS = [
   {
     question: "Bagaimana cara mendaftar Elyra POS?",
     answer:
-      "Buka app.elyrapos.my.id/register, isi data usaha Anda, lalu verifikasi email. Butuh panduan? Tim kami siap membantu lewat WhatsApp.",
+      "Buka app.eylanstudio.online/register, isi data usaha Anda, lalu verifikasi email. Butuh panduan? Tim kami siap membantu lewat WhatsApp.",
   },
 ];
 
@@ -245,7 +245,7 @@ export const FAQ_TABS = [
           {
             q: "Bagaimana cara mulai menggunakan Elyra POS?",
             a: [
-              "Daftar di app.elyrapos.my.id/register, verifikasi email, dan ruang usaha Anda siap otomatis. Setelah masuk, Anda tinggal mengatur produk dan outlet untuk mulai bertransaksi.",
+              "Daftar di app.eylanstudio.online/register, verifikasi email, dan ruang usaha Anda siap otomatis. Setelah masuk, Anda tinggal mengatur produk dan outlet untuk mulai bertransaksi.",
             ],
           },
           {
@@ -263,7 +263,7 @@ export const FAQ_TABS = [
             q: "Bagaimana cara berlangganan?",
             a: [],
             steps: [
-              "Daftar di app.elyrapos.my.id/register.",
+              "Daftar di app.eylanstudio.online/register.",
               "Verifikasi email Anda dan tunggu ruang usaha disiapkan secara otomatis.",
               "Masuk dan mulai berjualan. Toko baru langsung memakai paket Free, jadi tidak ada yang perlu dibayar.",
               "Butuh server dan database khusus? Tanyakan paket Enterprise lewat WhatsApp.",

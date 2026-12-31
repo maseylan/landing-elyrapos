@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { NAV_LINKS, NAV_MENUS, SITE } from "@/lib/site";
 
 const tautan = (menu: (typeof NAV_MENUS)[number]) => menu.children.flatMap((g) => g.items);
@@ -80,7 +80,7 @@ export default function Navbar() {
 
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 lg:h-20 lg:px-6">
         <Link href="/" className="shrink-0">
-          <Image src="logo" alt="Elyra POS" width={110} height={30} priority className={`logo-saja transition-[filter] duration-300 ${gelap ? "brightness-0 invert" : ""}`} />
+          <Logo width={110} terang={gelap} priority />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setOpen(null)}>
