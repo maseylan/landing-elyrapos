@@ -21,7 +21,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
         {/\d/.test(plan.price) && (
           <p className={`mt-1 text-xs ${isPopular ? "text-white/80" : "text-muted"}`}>{PRICING_PER}</p>
         )}
-        <p className={`mt-4 min-h-12 text-sm ${isPopular ? "text-white/90" : "text-muted"}`}>
+        <p className={`mt-4 min-h-12 text-sm text-balance ${isPopular ? "text-white/90" : "text-muted"}`}>
           {plan.desc}
         </p>
       </div>

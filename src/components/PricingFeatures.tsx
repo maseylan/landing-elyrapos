@@ -14,18 +14,9 @@ function Cell({ value, popular }: { value: string; popular: boolean }) {
       </div>
     );
   }
-  if (value === "x") {
-    return (
-      <div className={wrap}>
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" role="img" aria-label="Tidak termasuk" className="text-muted">
-          <path d="M6 6l12 12M18 6 6 18" />
-        </svg>
-      </div>
-    );
-  }
   return (
     <div className={wrap}>
-      <p className="text-center text-xs font-semibold leading-snug text-muted">{value}</p>
+      <p className="text-center text-sm font-semibold leading-snug text-ink">{value}</p>
     </div>
   );
 }
@@ -36,7 +27,7 @@ export default function PricingFeatures() {
   return (
     <section className="py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 lg:px-6">
-        <h2 className="text-center text-2xl font-extrabold sm:text-3xl lg:text-4xl">Perbandingan fitur paket</h2>
+        <h2 className="text-center text-2xl font-extrabold text-balance sm:text-3xl lg:text-4xl">Fiturnya sama, servernya yang berbeda</h2>
 
         <div className="mt-10 hidden overflow-hidden rounded-2xl border border-line lg:block">
           <div className="grid grid-cols-[1.5fr_1fr_1fr]">

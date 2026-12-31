@@ -11,7 +11,7 @@ export default function PricingHero() {
         {/* Ditulis di papan tulis yang ada di gambar, jadi letaknya mengikuti tengah papan itu */}
         <div className="papan-kapur absolute inset-x-0 top-[46%] mx-auto max-w-[17.5rem] -translate-y-1/2 text-center text-[#f4efe1] lg:max-w-[min(27rem,34vw)]">
           <h1 className="text-[2.1rem] leading-none font-extrabold tracking-[-0.03em] lg:text-[clamp(2.4rem,3.6vw,3.4rem)]">Harga Elyra POS</h1>
-          <p className="mt-3 text-sm leading-snug font-semibold text-balance lg:mt-4 lg:text-lg">Pilih paket yang sesuai tahap bisnis Anda, dari yang esensial sampai enterprise.</p>
+          <p className="mt-3 text-sm leading-snug font-semibold text-balance lg:mt-4 lg:text-lg">Semua fitur ada di paket Free. Enterprise untuk trafik tinggi, dengan server dan database khusus.</p>
         </div>
       </div>
       <div className="fajar relative flow-root pb-16 lg:pb-20">

@@ -79,7 +79,7 @@ export const FAQ_ITEMS = [
   {
     question: "Berapa biaya berlangganan Elyra POS?",
     answer:
-      "Ada paket Free untuk langkah awal, lalu Pro dan Enterprise untuk usaha yang terus tumbuh, lengkap dengan fitur lanjutan seperti program loyalty dan promosi.",
+      "Paket Free gratis dan sudah berisi semua fitur. Paket Enterprise fiturnya sama, tetapi server dan databasenya khusus untuk usaha Anda. Paket ini cocok untuk trafik tinggi, misalnya banyak outlet yang ramai bersamaan, dan harganya bisa ditanyakan lewat WhatsApp.",
   },
   {
     question: "Bagaimana cara mendaftar Elyra POS?",
@@ -132,29 +132,35 @@ export const FOOTER_COLUMNS = [
   },
 ];
 
-// TODO: ganti harga placeholder dengan harga asli Elyra POS
 const WA_DEMO_HREF = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(SITE.whatsappText)}`;
 
 export const PRICING_PLANS = [
   {
     name: "Free",
-    price: "Gratis",
-    desc: "Untuk operasional bisnis yang baru bertumbuh",
+    price: "Rp0",
+    desc: "Semua fitur, dengan penyimpanan 100 MB yang bisa ditambah. Outlet dan karyawan tidak dibatasi.",
     popular: true,
-    cta: { label: "Coba Gratis", href: SITE.appUrl },
+    cta: { label: "Daftar gratis", href: SITE.registerUrl },
   },
   {
     name: "Enterprise",
     price: "Harga sesuai kebutuhan",
-    desc: "Solusi menyeluruh untuk bisnis berskala besar",
+    desc: "Untuk usaha dengan trafik tinggi. Fiturnya sama, server dan databasenya khusus untuk Anda.",
     popular: false,
     cta: { label: "Tanya harga lewat WhatsApp", href: WA_DEMO_HREF },
   },
 ];
 export const PRICING_PER = "per bulan";
 
-// nilai sel: "check" | "x" | teks bebas
+// nilai sel: "check" | teks bebas
 export const PRICING_FEATURES = [
+  {
+    title: "Server dan database",
+    rows: [
+      { name: "Server aplikasi", values: ["Bersama toko lain", "Khusus usaha Anda"] },
+      { name: "Server database", values: ["Bersama toko lain", "Khusus usaha Anda"] },
+    ],
+  },
   {
     title: "Kasir dan stok",
     rows: [
@@ -164,7 +170,7 @@ export const PRICING_FEATURES = [
       { name: "Promo & diskon", values: ["check", "check"] },
       {
         name: "Manajemen karyawan",
-        values: ["Unlimited", "Unlimited"],
+        values: ["Tanpa batas", "Tanpa batas"],
       },
     ],
   },
@@ -184,7 +190,7 @@ export const PRICING_FEATURES = [
     rows: [
       {
         name: "Data pelanggan",
-        values: ["Unlimited", "Unlimited"],
+        values: ["Tanpa batas", "Tanpa batas"],
       },
       { name: "Poin pelanggan", values: ["check", "check"] },
     ],
@@ -192,9 +198,6 @@ export const PRICING_FEATURES = [
   {
     title: "Bantuan",
     rows: [
-      { name: "Edukasi & pelatihan online", values: ["x", "check"] },
-      { name: "Setup & pelatihan offline", values: ["x", "check"] },
-      { name: "Call centre", values: ["x", "check"] },
       { name: "Live chat & WhatsApp", values: ["check", "check"] },
     ],
   },
@@ -218,7 +221,7 @@ export const FAQ_TABS = [
           {
             q: "Usaha seperti apa yang cocok memakai Elyra POS?",
             a: [
-              "Restoran, kedai kopi, toko, dan penyedia jasa, dari yang baru mulai sampai yang bercabang banyak. Daftar dan coba gratis; tim kami akan menunjukkan fitur yang paling cocok untuk bisnis Anda.",
+              "Restoran, kedai kopi, toko, dan penyedia jasa, dari yang baru mulai sampai yang bercabang banyak. Daftarnya gratis; tim kami akan menunjukkan fitur yang paling cocok untuk bisnis Anda.",
             ],
           },
           {
@@ -236,7 +239,7 @@ export const FAQ_TABS = [
           {
             q: "Apakah saya harus membayar untuk menggunakan Elyra POS?",
             a: [
-              "Ada langganan bulanan atau tahunan dengan tiga pilihan: Free, Pro, dan Enterprise. Bandingkan paket dan fiturnya di halaman Harga kami.",
+              "Tidak. Paket Free bisa dipakai tanpa biaya dan tanpa batas waktu, dengan semua fitur dan penyimpanan 100 MB. Biaya baru ada kalau Anda menambah penyimpanan atau memakai paket Enterprise.",
             ],
           },
           {
@@ -248,7 +251,7 @@ export const FAQ_TABS = [
           {
             q: "Apakah saya bisa mendapatkan diskon atau promo jika berlangganan?",
             a: [
-              "Setelah mendaftar program coba gratis, tim kami akan menghubungi Anda. Di sana Anda bisa bertanya tentang diskon atau promo yang sedang berjalan.",
+              "Paket Free memang tidak berbayar. Untuk paket Enterprise, harganya disesuaikan dengan kebutuhan Anda dan bisa dibicarakan lewat WhatsApp.",
             ],
           },
         ],
@@ -260,11 +263,10 @@ export const FAQ_TABS = [
             q: "Bagaimana cara berlangganan?",
             a: [],
             steps: [
-              "Daftar akun pada website kami di app.elyrapos.my.id.",
+              "Daftar di app.elyrapos.my.id/register.",
               "Verifikasi email Anda dan tunggu ruang usaha disiapkan secara otomatis.",
-              "Masuk pada backoffice dan pilih paket Free, Pro, atau Enterprise di halaman Harga.",
-              "Lakukan pembayaran sesuai pilihan langganan bulanan atau tahunan.",
-              "Butuh bantuan proses pembayaran? Hubungi kami via WhatsApp.",
+              "Masuk dan mulai berjualan. Toko baru langsung memakai paket Free, jadi tidak ada yang perlu dibayar.",
+              "Butuh server dan database khusus? Tanyakan paket Enterprise lewat WhatsApp.",
             ],
           },
         ],
@@ -301,7 +303,7 @@ export const FAQ_TABS = [
           {
             q: "Apakah manajemen meja tersedia di semua paket?",
             a: [
-              "Fitur meja & denah tersedia di paket Pro dan Enterprise. Lihat perbandingan lengkapnya di halaman Harga.",
+              "Ya. Meja dan denahnya sudah termasuk di paket Free maupun Enterprise.",
             ],
           },
           {
@@ -346,7 +348,7 @@ export const FAQ_TABS = [
           {
             q: "Berapa jumlah karyawan yang bisa saya daftarkan?",
             a: [
-              "Tergantung paket Anda: hingga 5 karyawan per outlet untuk Starter, hingga 10 untuk Pro, dan hingga 20 untuk Enterprise.",
+              "Tidak dibatasi. Di paket Free maupun Enterprise, Anda bisa menambah akun karyawan sebanyak yang diperlukan.",
             ],
           },
           {

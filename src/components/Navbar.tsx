@@ -121,7 +121,7 @@ export default function Navbar() {
             Masuk
           </Link>
           <Link href={SITE.registerUrl} className={`py-3 text-[0.95rem] font-extrabold transition-colors duration-300 ${gelap ? "text-[#5cf0b8] hover:text-white" : "text-brand hover:text-ink"}`}>
-            Coba Gratis
+            Daftar gratis
           </Link>
         </div>
 
@@ -157,7 +157,7 @@ export default function Navbar() {
             ))}
           </div>
           <Link href={SITE.registerUrl} className="mt-6 flex min-h-13 items-center justify-center rounded-lg bg-mint text-lg font-extrabold text-ink">
-            Coba Gratis
+            Daftar gratis
           </Link>
         </nav>
       )}

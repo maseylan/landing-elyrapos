@@ -290,7 +290,7 @@ export default function Cerita() {
                 href={SITE.registerUrl}
                 className="pointer-events-auto rounded-lg bg-mint px-6 py-3 text-base font-extrabold text-ink transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.97] lg:px-7 lg:py-4"
               >
-                Coba Gratis
+                Daftar gratis
               </a>
               <a
                 href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(SITE.whatsappText)}`}
