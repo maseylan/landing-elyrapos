@@ -8,7 +8,7 @@ import FloatingContact from "@/components/FloatingContact";
 export const metadata = pageMetadata(
   "/pricing",
   "Harga | Elyra POS",
-  "Harga Elyra POS: paket Free berisi semua fitur, paket Enterprise memakai server dan database khusus untuk usaha dengan trafik tinggi.",
+  "Gunakan Elyra POS gratis untuk kasir, manajemen stok, laporan, dan operasional toko.",
 );
 
 export default function PricingPage() {

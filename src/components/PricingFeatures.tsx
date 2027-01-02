@@ -1,118 +1,23 @@
-"use client";
-
-import { useState } from "react";
-import { PRICING_FEATURES, PRICING_PLANS, PRICING_PER } from "@/lib/site";
-
-function Cell({ value, popular }: { value: string; popular: boolean }) {
-  const wrap = `flex h-full w-full items-center justify-center p-3 ${popular ? "bg-mint-soft/60" : ""}`;
-  if (value === "check") {
-    return (
-      <div className={wrap}>
-        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Termasuk" className="text-brand">
-          <path d="m1 6 5 5L16 1" />
-        </svg>
-      </div>
-    );
-  }
-  return (
-    <div className={wrap}>
-      <p className="text-center text-sm font-semibold leading-snug text-ink">{value}</p>
-    </div>
-  );
-}
+import { PRICING_FEATURES } from "@/lib/site";
 
 export default function PricingFeatures() {
-  const [openPlan, setOpenPlan] = useState<number | null>(0);
-
   return (
-    <section className="py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 lg:px-6">
-        <h2 className="text-center text-2xl font-extrabold text-balance sm:text-3xl lg:text-4xl">Fiturnya sama, servernya yang berbeda</h2>
-
-        <div className="mt-10 hidden overflow-hidden rounded-2xl border border-line lg:block">
-          <div className="grid grid-cols-[1.5fr_1fr_1fr]">
-            <div />
-            {PRICING_PLANS.map((plan) => (
-              <div key={plan.name} className={`px-4 py-6 text-center ${plan.popular ? "bg-mint-soft/60" : ""}`}>
-                <p className="font-bold text-ink">{plan.name}</p>
-                <p className="mt-1 text-xl font-extrabold text-ink">{plan.price}</p>
-                {/\d/.test(plan.price) && <p className="text-xs text-muted">{PRICING_PER}</p>}
-                <a
-                  href={plan.cta.href}
-                  target={plan.cta.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className={`mt-3 inline-block rounded-lg px-5 py-2 text-xs font-bold transition-colors ${
-                    plan.popular ? "bg-brand text-white hover:bg-brand-dark" : "border border-brand text-brand hover:bg-mint-soft"
-                  }`}
-                >
-                  {plan.cta.label}
-                </a>
-              </div>
-            ))}
-
-            {PRICING_FEATURES.map((group) => (
-              <div key={group.title} className="col-span-3 grid grid-cols-[1.5fr_1fr_1fr]">
-                <div className="col-span-3 border-t border-b border-line bg-mint-soft px-5 py-3.5 text-sm font-semibold text-brand">
-                  {group.title}
-                </div>
-                {group.rows.map((row) => (
-                  <div key={row.name} className="col-span-3 grid grid-cols-[1.5fr_1fr_1fr] border-b border-line/60">
-                    <p className="flex items-center px-5 py-3.5 text-sm font-semibold text-ink">{row.name}</p>
-                    {row.values.map((v, i) => (
-                      <Cell key={i} value={v} popular={i === 0} />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            ))}
+    <section className="mx-auto max-w-6xl px-4 pb-16 lg:px-6 lg:pb-24">
+      <h2 className="text-center text-2xl font-extrabold text-balance sm:text-3xl lg:text-4xl">Fitur yang tersedia</h2>
+      <div className="mt-8 grid gap-4 md:grid-cols-3">
+        {PRICING_FEATURES.map(({ title, features }) => (
+          <div key={title} className="rounded-2xl border border-line p-5 lg:p-6">
+            <h3 className="font-bold text-ink">{title}</h3>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
+              {features.map((feature) => (
+                <li key={feature} className="flex items-baseline gap-2">
+                  <span aria-hidden="true" className="text-brand">✓</span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-
-        <div className="mt-12 space-y-4 lg:hidden">
-          {PRICING_PLANS.map((plan, i) => {
-            const isOpen = openPlan === i;
-            return (
-              <div key={plan.name} className="overflow-hidden rounded-xl border border-line">
-                <button
-                  onClick={() => setOpenPlan(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-                >
-                  <span className="flex items-center gap-3">
-                    <span className="font-bold text-ink">{plan.name}</span>
-                    <span className="text-sm font-bold text-brand">{plan.price}</span>
-                  </span>
-                  <span className="flex items-center gap-3">
-                    <svg className={`h-4 w-4 text-muted transition-transform ${isOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                      <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="border-t border-line">
-                    {PRICING_FEATURES.map((group) => (
-                      <div key={group.title}>
-                        <div className="bg-mint-soft px-5 py-2.5 text-xs font-semibold text-brand border-b border-line">
-                          {group.title}
-                        </div>
-                        <ul className="divide-y divide-line/60">
-                          {group.rows.map((row) => (
-                            <li key={row.name} className="flex items-center justify-between gap-3 px-5 py-3">
-                              <span className="text-sm font-medium text-ink">{row.name}</span>
-                              <span className="shrink-0">
-                                <Cell value={row.values[i]} popular={false} />
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        ))}
       </div>
     </section>
   );

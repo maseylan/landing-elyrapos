@@ -77,9 +77,9 @@ export const FAQ_ITEMS = [
       "Daftar dulu di app.eylanstudio.online dan verifikasi email Anda. Ruang usaha langsung disiapkan otomatis. Setelah masuk, tinggal atur produk, buat outlet, lalu mulai bertransaksi.",
   },
   {
-    question: "Berapa biaya berlangganan Elyra POS?",
+    question: "Berapa biaya menggunakan Elyra POS?",
     answer:
-      "Paket Free gratis dan sudah berisi semua fitur. Paket Enterprise fiturnya sama, tetapi server dan databasenya khusus untuk usaha Anda. Paket ini cocok untuk trafik tinggi, misalnya banyak outlet yang ramai bersamaan, dan harganya bisa ditanyakan lewat WhatsApp.",
+      "Elyra POS bisa digunakan gratis. Semua fitur tersedia setelah toko diaktifkan.",
   },
   {
     question: "Bagaimana cara mendaftar Elyra POS?",
@@ -132,74 +132,18 @@ export const FOOTER_COLUMNS = [
   },
 ];
 
-const WA_DEMO_HREF = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(SITE.whatsappText)}`;
-
-export const PRICING_PLANS = [
-  {
-    name: "Free",
-    price: "Rp0",
-    desc: "Semua fitur, dengan penyimpanan 100 MB yang bisa ditambah. Outlet dan karyawan tidak dibatasi.",
-    popular: true,
-    cta: { label: "Daftar gratis", href: SITE.registerUrl },
-  },
-  {
-    name: "Enterprise",
-    price: "Harga sesuai kebutuhan",
-    desc: "Untuk usaha dengan trafik tinggi. Fiturnya sama, server dan databasenya khusus untuk Anda.",
-    popular: false,
-    cta: { label: "Tanya harga lewat WhatsApp", href: WA_DEMO_HREF },
-  },
-];
-export const PRICING_PER = "per bulan";
-
-// nilai sel: "check" | teks bebas
 export const PRICING_FEATURES = [
   {
-    title: "Server dan database",
-    rows: [
-      { name: "Server aplikasi", values: ["Bersama toko lain", "Khusus usaha Anda"] },
-      { name: "Server database", values: ["Bersama toko lain", "Khusus usaha Anda"] },
-    ],
+    title: "Kasir dan pembayaran",
+    features: ["Aplikasi kasir", "Promo dan diskon", "E-wallet dan QRIS"],
   },
   {
-    title: "Kasir dan stok",
-    rows: [
-      { name: "Aplikasi kasir", values: ["check", "check"] },
-      { name: "Laporan & dashboard real-time", values: ["check", "check"] },
-      { name: "Manajemen stok", values: ["check", "check"] },
-      { name: "Promo & diskon", values: ["check", "check"] },
-      {
-        name: "Manajemen karyawan",
-        values: ["Tanpa batas", "Tanpa batas"],
-      },
-    ],
+    title: "Stok dan operasional",
+    features: ["Manajemen stok dan inventori", "Manajemen meja dan denah", "Manajemen karyawan"],
   },
   {
-    title: "Penerimaan pembayaran",
-    rows: [{ name: "E-wallet & QRIS", values: ["check", "check"] }],
-  },
-  {
-    title: "Operasional lanjutan",
-    rows: [
-      { name: "Manajemen meja & denah", values: ["check", "check"] },
-      { name: "Inventori lanjutan", values: ["check", "check"] },
-    ],
-  },
-  {
-    title: "Pelanggan",
-    rows: [
-      {
-        name: "Data pelanggan",
-        values: ["Tanpa batas", "Tanpa batas"],
-      },
-      { name: "Poin pelanggan", values: ["check", "check"] },
-    ],
-  },
-  {
-    title: "Bantuan",
-    rows: [
-      { name: "Live chat & WhatsApp", values: ["check", "check"] },
-    ],
+    title: "Laporan dan pelanggan",
+    features: ["Laporan dan dashboard real-time", "Data pelanggan", "Poin pelanggan"],
   },
 ];
 
@@ -239,7 +183,7 @@ export const FAQ_TABS = [
           {
             q: "Apakah saya harus membayar untuk menggunakan Elyra POS?",
             a: [
-              "Tidak. Paket Free bisa dipakai tanpa biaya dan tanpa batas waktu, dengan semua fitur dan penyimpanan 100 MB. Biaya baru ada kalau Anda menambah penyimpanan atau memakai paket Enterprise.",
+              "Elyra POS bisa digunakan gratis. Semua fitur tersedia setelah toko diaktifkan.",
             ],
           },
           {
@@ -248,25 +192,18 @@ export const FAQ_TABS = [
               "Daftar di app.eylanstudio.online/register, verifikasi email, dan ruang usaha Anda siap otomatis. Setelah masuk, Anda tinggal mengatur produk dan outlet untuk mulai bertransaksi.",
             ],
           },
-          {
-            q: "Apakah saya bisa mendapatkan diskon atau promo jika berlangganan?",
-            a: [
-              "Paket Free memang tidak berbayar. Untuk paket Enterprise, harganya disesuaikan dengan kebutuhan Anda dan bisa dibicarakan lewat WhatsApp.",
-            ],
-          },
         ],
       },
       {
-        name: "Cara berlangganan",
+        name: "Cara mendaftar",
         items: [
           {
-            q: "Bagaimana cara berlangganan?",
+            q: "Bagaimana cara mendaftar?",
             a: [],
             steps: [
               "Daftar di app.eylanstudio.online/register.",
               "Verifikasi email Anda dan tunggu ruang usaha disiapkan secara otomatis.",
-              "Masuk dan mulai berjualan. Toko baru langsung memakai paket Free, jadi tidak ada yang perlu dibayar.",
-              "Butuh server dan database khusus? Tanyakan paket Enterprise lewat WhatsApp.",
+              "Masuk, tambahkan produk dan outlet, lalu mulai berjualan.",
             ],
           },
         ],
@@ -303,7 +240,7 @@ export const FAQ_TABS = [
           {
             q: "Apakah manajemen meja tersedia di semua paket?",
             a: [
-              "Ya. Meja dan denahnya sudah termasuk di paket Free maupun Enterprise.",
+              "Ya. Anda bisa mengatur meja dan denah dari halaman kelola.",
             ],
           },
           {
@@ -348,7 +285,7 @@ export const FAQ_TABS = [
           {
             q: "Berapa jumlah karyawan yang bisa saya daftarkan?",
             a: [
-              "Tidak dibatasi. Di paket Free maupun Enterprise, Anda bisa menambah akun karyawan sebanyak yang diperlukan.",
+              "Anda bisa menambah akun karyawan sesuai kebutuhan usaha.",
             ],
           },
           {
