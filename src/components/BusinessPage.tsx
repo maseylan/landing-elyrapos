@@ -87,6 +87,29 @@ export default function BusinessPage({ page }: { page: BusinessPageData }) {
           </div>
         </section>
 
+        {page.orderFlow && (
+          <section aria-labelledby="alur-pesanan" className="border-y border-ink/10 py-14 lg:py-20">
+            <div className="mx-auto max-w-7xl px-4 lg:px-6">
+              <h2 id="alur-pesanan" className="text-balance text-2xl font-extrabold text-ink sm:text-3xl">
+                {page.orderFlow.title}
+              </h2>
+              <ol className="mt-8 grid gap-6 md:grid-cols-3" role="list">
+                {page.orderFlow.steps.map((step, index) => (
+                  <li key={step.title} className="flex gap-4 rounded-2xl border border-ink/10 p-5">
+                    <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-mint font-bold text-ink">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-extrabold text-ink">{step.title}</h3>
+                      <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
         <SEOArticle article={page.article} />
       </main>
       <Footer />

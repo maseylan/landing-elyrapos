@@ -45,8 +45,8 @@ export const NAV_LINKS = [
 
 export const MERCHANTS = [
   {
-    name: "Restoran",
-    body: "Denah meja, pesanan per meja, dan shift kru.",
+    name: "Aplikasi kasir restoran",
+    body: "Pilih meja, catat pesanan, dan cetak tiket dapur.",
     image: "restoran-3d",
     href: "/restoran",
   },
@@ -441,6 +441,7 @@ export type BusinessPage = {
   statImage: string;
   statText?: string;
   mainTitle: string;
+  orderFlow?: { title: string; steps: { title: string; body: string }[] };
   features: {
     image: string;
     title: string;
@@ -506,32 +507,49 @@ export const BUSINESS_PAGES: BusinessPage[] = [
   {
     slug: "restoran",
     meta: {
-      title: "Aplikasi kasir untuk restoran | Elyra POS",
+      title: "Aplikasi kasir restoran | Elyra POS",
       description:
-        "Aplikasi kasir restoran dengan manajemen meja, denah interaktif, dan laporan real-time. Kelola operasional restoran Anda lebih praktis.",
+        "Pilih meja dari denah, catat pesanan, terima pembayaran, dan cetak tiket dapur dengan Elyra POS. Lihat contoh alur kasir restoran dari pesanan sampai lunas.",
     },
     eyebrow: "Restoran",
-    heroTitle: "Denah meja, kasir, dan tiket dapur untuk restoran Anda",
-    heroDesc: "Kasir menekan mejanya, mencatat pesanan, lalu menerima pembayaran. Tiketnya ikut tercetak di printer dapur dan bar.",
+    heroTitle: "Aplikasi kasir restoran dengan denah meja dan tiket dapur",
+    heroDesc: "Dengan Elyra POS, kasir bisa memilih meja dari denah, mencatat menu, dan menerima pembayaran. Nomor meja ikut tercetak di struk dan tiket dapur.",
     heroImage: "restoran-3d",
     statImage: "hidangan-restoran",
     mainTitle: "Yang dikerjakan kasir restoran setiap hari",
+    orderFlow: {
+      title: "Contoh alur pesanan di POS restoran",
+      steps: [
+        {
+          title: "Pilih meja",
+          body: "Dua tamu duduk di meja 04. Kasir memilih meja 04 dari denah agar nomor meja tercatat pada pesanan.",
+        },
+        {
+          title: "Catat menu dan pembayaran",
+          body: "Pada contoh bayar di awal ini, kasir memasukkan dua nasi goreng dan satu es teh, lalu mencatat pembayaran.",
+        },
+        {
+          title: "Cetak struk dan tiket dapur",
+          body: "Di layar Pembayaran berhasil, kasir menekan Cetak struk. Jika printer dapur sudah diatur, tiket berisi nomor meja 04 dan daftar menu ikut tercetak.",
+        },
+      ],
+    },
     features: [
       {
         title: "Pilih meja langsung dari denah",
-        body: "Denah meja interaktif memudahkan kasir melihat meja yang kosong dan memastikan pesanan sampai ke pelanggan yang benar. Pantau jam kunjungan terpadat untuk menyusun jadwal kru.",
+        body: "Susun denah sesuai ruangan restoran. Saat mencatat pesanan, pilih meja dari denah agar nomornya tercantum pada struk dan tiket dapur.",
         image: "ruang-restoran",
         link: { label: "Pelajari", href: "/faq#meja" },
       },
       {
-        title: "Pantau data penjualan real-time dari mana saja",
-        body: "Rekap penjualan, pendapatan bersih, dan metode pembayaran bisa diintip dari perangkat pribadi Anda kapan saja.",
+        title: "Lihat penjualan restoran dari HP atau laptop",
+        body: "Buka laporan untuk melihat penjualan dan metode pembayaran yang tercatat di outlet.",
         image: "grafik-data",
         link: { label: "Pelajari", href: "/faq#laporan" },
       },
       {
-        title: "Dua perangkat bisa berjalan bersamaan",
-        body: "Satu perangkat untuk kasir, satu lagi untuk pembayaran atau menerima pesanan, jadi risiko salah hitung berkurang saat restoran paling ramai.",
+        title: "Gunakan beberapa terminal kasir dalam satu outlet",
+        body: "Setiap terminal bisa membuka shift sendiri dan mencatat uang kas serta transaksinya.",
         image: "kasir-tablet",
       },
       {
@@ -544,16 +562,16 @@ export const BUSINESS_PAGES: BusinessPage[] = [
       title: "Aplikasi kasir di restoran",
       paragraphs: [
         {
-          heading: "Aplikasi kasir restoran untuk operasional yang lebih rapi",
-          body: "Restoran modern butuh lebih dari sekadar mesin kasir. Dengan aplikasi kasir berbasis cloud, setiap transaksi, meja, dan pesanan tercatat otomatis dan tersinkron real-time di semua perangkat.",
+          heading: "Rekap penjualan untuk satu atau beberapa outlet",
+          body: "Setelah pembayaran selesai, transaksi tersimpan di outlet tempat pesanan dicatat. Pemilik restoran bisa membuka laporan penjualan dari HP atau laptop.",
         },
         {
           heading: "Manajemen meja dan denah interaktif",
-          body: "Denah meja digital memudahkan kasir melihat meja mana yang kosong dan mana yang sedang terisi. Pesanan tercatat ke meja yang benar, jadi pelayanan lebih cepat dan akurat.",
+          body: "Kasir memilih meja dari denah saat mencatat pesanan. Nomor meja yang dipilih dicantumkan saat struk dan tiket dapur dicetak.",
         },
         {
-          heading: "Laporan penjualan real-time",
-          body: "Pantau pendapatan, menu terlaris, dan jam sibuk dari dashboard. Keputusan menu dan jadwal kru bisa diambil berdasarkan data yang selalu terbarui.",
+          heading: "Laporan menu terlaris",
+          body: "Buka Ringkasan untuk melihat produk terlaris hari ini, dalam 7 hari terakhir, atau dalam 30 hari terakhir.",
         },
       ],
     },
