@@ -1,56 +1,56 @@
-name: Build & Deploy
+name: Deploy Landing ke Cloudflare Pages
 
 on:
   push:
-    branches: [main]
+    branches: [aws-deploy]
   workflow_dispatch:
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci --no-audit --no-fund
-      - run: npm run build
-        env:
-          NEXT_PUBLIC_SITE_URL: https://home.elyrapos.my.id
+permissions:
+  contents: read
 
+concurrency:
+  group: cloudflare-pages-landing-production
+  cancel-in-progress: false
+
+jobs:
   deploy:
-    needs: build
+    if: github.ref == 'refs/heads/aws-deploy'
     runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run build
+      - name: Buat landing statis
         env:
-          NEXT_PUBLIC_SITE_URL: https://home.elyrapos.my.id
-      - name: rsync ke VPS (termasuk .next, tanpa node_modules)
-        uses: burnett01/rsync-deployments@7.1.0
+          NEXT_PUBLIC_SITE_URL: https://eylanstudio.online
+        run: |
+          npm run build -- --webpack
+          test -s out/index.html
+          test -s out/robots.txt
+          test -s out/sitemap.xml
+
+      - name: Periksa konfigurasi Cloudflare Pages
+        env:
+          PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+          PAGES_BRANCH: ${{ vars.CLOUDFLARE_PAGES_PRODUCTION_BRANCH }}
+          ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          : "${ACCOUNT_ID:?Isi secret CLOUDFLARE_ACCOUNT_ID}"
+          : "${API_TOKEN:?Isi secret CLOUDFLARE_API_TOKEN}"
+          [[ "$PAGES_PROJECT" =~ ^[a-z0-9-]+$ ]] || { echo 'Isi variabel CLOUDFLARE_PAGES_PROJECT yang valid'; exit 1; }
+          [[ "$PAGES_BRANCH" =~ ^[A-Za-z0-9_][A-Za-z0-9_./-]*$ ]] || { echo 'Isi variabel CLOUDFLARE_PAGES_PRODUCTION_BRANCH yang valid'; exit 1; }
+
+      - name: Unggah landing ke Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
-          switches: -avz --delete --exclude=node_modules --exclude=.git
-          remote_path: /srv/POS/Landingpageelyrapos/
-          remote_host: ${{ secrets.VPS_HOST }}
-          remote_user: ${{ secrets.VPS_USER }}
-          remote_key: ${{ secrets.VPS_SSH_KEY }}
-      - name: Install deps & start di VPS
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            cd /srv/POS/Landingpageelyrapos
-            npm ci --omit=dev --no-audit --no-fund
-            pm2 delete landing-page 2>/dev/null || true
-            pm2 start "npm run start -- -p 3001" --name landing-page
-            pm2 save
-            for i in 1 2 3 4 5; do curl -sf -o /dev/null http://127.0.0.1:3001 && break; sleep 2; done
-            curl -sf -o /dev/null http://127.0.0.1:3001 && echo "LANDING_OK"
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=${{ vars.CLOUDFLARE_PAGES_PRODUCTION_BRANCH }}
