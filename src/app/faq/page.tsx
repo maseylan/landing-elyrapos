@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import FaqHero from "@/components/FaqHero";
 import FaqTabs from "@/components/FaqTabs";
@@ -6,11 +6,11 @@ import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Pusat bantuan | Elyra POS",
-  description:
-    "Jawaban tentang paket, denah meja, karyawan, dan laporan di Elyra POS.",
-};
+export const metadata = pageMetadata(
+  "/faq",
+  "Pusat bantuan | Elyra POS",
+  "Jawaban tentang paket, denah meja, karyawan, dan laporan di Elyra POS.",
+);
 
 export default function FaqPage() {
   return (

@@ -6,6 +6,13 @@ import FAQAccordion from "@/components/FAQAccordion";
 import SEOArticle from "@/components/SEOArticle";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "/",
+  "Aplikasi kasir untuk restoran, kedai kopi, dan toko | Elyra POS",
+  "Catat penjualan, cek stok, dan lihat laporan toko dari HP atau laptop.",
+);
 
 export default function Home() {
   return (
